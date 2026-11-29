@@ -401,6 +401,25 @@
       renderCalendar(); renderTimes();
     }).catch(function () { busyBlocks = []; });
   }
+  /* Submit time re-check: a slot can become busy after the page loaded, or
+     the feed can be stale, so Request Booking fetches a fresh copy of
+     busy-times.json and re-checks the picked slot before anything is sent,
+     the way the portal tour picker re-checks at submit. A failed or slow
+     fetch falls back to the blocks already loaded. When no busy data can be
+     read at all, the check passes so booking never breaks. */
+  function refreshBusy() {
+    var fresh = fetch("busy-times.json").then(function (r) {
+      if (!r.ok) throw new Error("busy fetch failed");
+      return r.json();
+    }).then(function (doc) {
+      if (doc && Array.isArray(doc.busy)) {
+        busyBlocks = doc.busy.map(function (b) { return { start: new Date(b.start), end: new Date(b.end) }; });
+      }
+      return busyBlocks;
+    });
+    var timeout = new Promise(function (resolve) { setTimeout(function () { resolve(busyBlocks); }, 5000); });
+    return Promise.race([fresh, timeout]);
+  }
   function slotBusy(d, hour) {
     if (d.getDay() === 0 && hour < 14) return true;
     var s = new Date(d); s.setHours(hour, 0, 0, 0);
@@ -482,10 +501,9 @@
     if ($("bNote").value.trim()) lines.push("Note: " + $("bNote").value.trim());
     return lines.join("\n");
   }
-  on($("requestBooking"), "click", function () {
-    var ok = pickedDay && pickedTime && validContact($("bName").value, $("bPhone").value, $("bEmail").value);
-    $("bookingError").hidden = !!ok;
-    if (!ok) return;
+  var BOOKING_ERROR_DEFAULT = "Please pick a day and a time, and add your name, phone number, and a valid email.";
+  var BOOKING_BUSY_ERROR = "That time just became unavailable. Please pick another time.";
+  function sendBooking() {
     var dayText = pickedDay.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
     text($("bookingSummaryText"), service + " on " + dayText + " at " + pickedTime + " Central, for " + $("bName").value.trim() + ". Shante will confirm by phone or email.");
     var body = encodeURIComponent(bookingText());
@@ -506,6 +524,29 @@
     sfd.set("time", pickedTime + " Central");
     sfd.set("_subject", "Booking request, " + service + ", " + $("bName").value.trim());
     fetch("https://formsubmit.co/ajax/shantekelley75@gmail.com", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(Object.fromEntries(sfd)) }).catch(function () {});
+  }
+  on($("requestBooking"), "click", function () {
+    var ok = pickedDay && pickedTime && validContact($("bName").value, $("bPhone").value, $("bEmail").value);
+    text($("bookingError"), BOOKING_ERROR_DEFAULT);
+    $("bookingError").hidden = !!ok;
+    if (!ok) return;
+    var btn = $("requestBooking");
+    if (btn) { btn.disabled = true; btn.textContent = "Checking that time..."; }
+    var finish = function () { if (btn) { btn.disabled = false; btn.textContent = "Request this booking"; } };
+    refreshBusy().catch(function () { return busyBlocks; }).then(function () {
+      if (slotBusy(pickedDay, TIME_HOURS[pickedTime])) {
+        pickedTime = null;
+        text($("bookingError"), BOOKING_BUSY_ERROR);
+        $("bookingError").hidden = false;
+        $("bookingSummary").hidden = true;
+        renderCalendar(); renderTimes();
+        finish();
+        return;
+      }
+      $("bookingError").hidden = true;
+      sendBooking();
+      finish();
+    });
   });
 
   /* Smooth in page navigation and hash aliases */
