@@ -2,6 +2,11 @@
   "use strict";
   var EMAIL = "info@shantekelleyrealty.com";
   var PHONE_DISPLAY = "832-272-0861";
+  /* CUTOVER (Nov 29 2026): the Find a Home form creates the CRM client
+     record directly through this intake endpoint instead of only
+     emailing Shante for a hand set up portal account. Prod URL. */
+  var CRM_INTAKE_URL = "https://kelley-crm.pages.dev/api/intake";
+  var CRM_CLIENT_URL = "https://kelley-crm.pages.dev/client";
   var $ = function (id) { return document.getElementById(id); };
   function on(el, ev, fn) { if (el) el.addEventListener(ev, fn); }
   function text(el, value) { if (el) el.textContent = value; }
@@ -164,15 +169,67 @@
     if (!validFinder()) { $("finderError").hidden = false; return; }
     $("finderError").hidden = true;
     if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = "Sending..."; }
+    /* CUTOVER: create the CRM client record first. The intake endpoint
+       merges on a matching email or phone, so a returning visitor never
+       gets a second account, and it never returns the client code; the
+       welcome email carries that. The FormSubmit email below is kept
+       only as Shante's copy of the search. If the intake call fails,
+       the email still goes out with a flag line so Shante can create
+       the record by hand instead of the search being lost. */
+    var petsText = $("fPets").value + ($("fPetDetails").value.trim() ? " (" + $("fPetDetails").value.trim() + ")" : "");
+    var intakeBody = {
+      firstName: $("fFirstName").value.trim(),
+      lastName: $("fLastName").value.trim(),
+      email: $("fEmail").value.trim(),
+      phone: $("fPhone").value.trim(),
+      goal: goal,
+      budget: budgetSelect.value,
+      bedrooms: beds,
+      baths: baths,
+      areas: checkedValues("area"),
+      moveDate: $("fMove").value,
+      pets: petsText,
+      credit: $("fCredit").value.trim(),
+      income: $("fIncome").value.trim(),
+      rentalHistory: $("fHistory").value + evictionYearSuffix(),
+      mustHaves: checkedValues("must"),
+      notes: $("fNotes").value.trim(),
+      landAcres: landAcresVal(),
+      houseSqft: houseSqftVal()
+    };
     var fd = new FormData(finderForm);
     fd.set("brief", briefText());
     fd.set("_subject", "New home search application");
     fd.set("_template", "basic");
     fd.set("_captcha", "false");
-    fd.set("_autoresponse", "Thank you. Your home search was sent to Shante Kelley. She will set up your private portal and be in touch at the email you gave. If you do not hear from her within one business day, call or text 832 272 0861.");
-    fetch("https://formsubmit.co/ajax/shantekelley75@gmail.com", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(Object.fromEntries(fd)) })
-      .then(function (r) { if (!r.ok) throw new Error("send failed"); if (sendBtn) { sendBtn.textContent = "Sent"; } var firstName = $("fFirstName").value.trim(); var panelTitle = $("briefSentTitle"); if (panelTitle && firstName) { panelTitle.textContent = "Thank you, " + firstName + ". Your search was sent."; } var panel = $("briefSent"); if (panel) { panel.hidden = false; panel.scrollIntoView({ behavior: "smooth", block: "center" }); } Array.prototype.forEach.call(finderForm.elements, function (el) { el.disabled = true; }); })
-      .catch(function () { if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = "Send my search to Shante"; } $("sendError").hidden = false; $("sendError").scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+    fd.set("_autoresponse", "Thank you. Your home search was sent to Shante Kelley. Your client account is set up. Watch for a welcome email with your client code so you can sign in and see your homes. If you do not hear from her within one business day, call or text 832 272 0861.");
+    function sendCopy(intakeNote) {
+      fd.set("crmIntake", intakeNote);
+      return fetch("https://formsubmit.co/ajax/shantekelley75@gmail.com", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(Object.fromEntries(fd)) });
+    }
+    function showSent() {
+      if (sendBtn) { sendBtn.textContent = "Sent"; }
+      var firstName = $("fFirstName").value.trim();
+      var panelTitle = $("briefSentTitle");
+      if (panelTitle && firstName) { panelTitle.textContent = "Thank you, " + firstName + ". Your search was sent."; }
+      var panel = $("briefSent");
+      if (panel) { panel.hidden = false; panel.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      Array.prototype.forEach.call(finderForm.elements, function (el) { el.disabled = true; });
+    }
+    function showFailed() {
+      if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = "Send my search to Shante"; }
+      $("sendError").hidden = false;
+      $("sendError").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    fetch(CRM_INTAKE_URL, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(intakeBody) })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }).catch(function () { return { ok: false, data: {} }; }); }, function () { return { ok: false, data: {} }; })
+      .then(function (res) {
+        var note = res.ok
+          ? ("CRM client record " + (res.data.merged ? "merged" : "created") + ", id " + res.data.crmId)
+          : "CRM intake FAILED, create the client record by hand";
+        return sendCopy(note).then(function (r) { if (!r.ok) throw new Error("send failed"); showSent(); });
+      })
+      .catch(function () { showFailed(); });
   });
   }
 
@@ -641,11 +698,23 @@
       $("accountError").hidden = true;
       var data = { firstName: $("aFirst").value.trim(), lastName: $("aLast").value.trim(), email: $("aEmail").value.trim(), phone: $("aPhone").value.trim(), cityZip: $("aCity").value.trim(), goal: $("aGoal").value, maxPrice: $("aPrice").value.trim() };
       try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (err) {}
-      /* Send the account to Shante through Netlify Forms, where it is stored for her */
-      var fd = new FormData(form);
-      fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(fd).toString() })
-        .then(function () { $("accountSaved").hidden = false; $("accountSaved").scrollIntoView({ behavior: "smooth", block: "nearest" }); })
-        .catch(function () { $("accountSaved").hidden = false; });
+      /* CUTOVER: create the CRM client record directly. The FormSubmit
+         email is not used here; the old Netlify Forms post below stays
+         only as the fallback when the intake call fails, so the account
+         still reaches Shante. */
+      var intakeAccount = {
+        firstName: data.firstName, lastName: data.lastName,
+        email: data.email, phone: data.phone, goal: data.goal,
+        budget: data.maxPrice, areas: data.cityZip ? [data.cityZip] : []
+      };
+      fetch(CRM_INTAKE_URL, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(intakeAccount) })
+        .then(function (r) { if (!r.ok) throw new Error("intake failed"); $("accountSaved").hidden = false; $("accountSaved").scrollIntoView({ behavior: "smooth", block: "nearest" }); })
+        .catch(function () {
+          var fd = new FormData(form);
+          fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(fd).toString() })
+            .then(function () { $("accountSaved").hidden = false; $("accountSaved").scrollIntoView({ behavior: "smooth", block: "nearest" }); })
+            .catch(function () { $("accountSaved").hidden = false; });
+        });
     });
     syncAcct();
   })();
