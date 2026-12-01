@@ -6,7 +6,7 @@
      record directly through this intake endpoint instead of only
      emailing Shante for a hand set up portal account. Prod URL. */
   var CRM_INTAKE_URL = "https://kelley-crm.pages.dev/api/intake";
-  var CRM_CLIENT_URL = "https://kelley-crm.pages.dev/client";
+  var CRM_CLIENT_URL = "https://portal.shantekelleyrealty.com/client";
   var $ = function (id) { return document.getElementById(id); };
   function on(el, ev, fn) { if (el) el.addEventListener(ev, fn); }
   function text(el, value) { if (el) el.textContent = value; }
