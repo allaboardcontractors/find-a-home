@@ -115,10 +115,10 @@
     <h2 id="welcomeHeading">Your clients</h2>
     <p class="hint">This is a read only view of the client portal. To add or remove homes, or to change a code, use the portal in the chat.</p>
     <p class="brief-actions">
-      <a class="button" href="https://muse.ai/artifacts" target="_blank" rel="noopener">Open the CRM</a>
-      <a class="button" href="https://muse.ai/artifacts" target="_blank" rel="noopener">Open the Client Portal</a>
+      <a class="button" href="https://portal.shantekelleyrealty.com" target="_blank" rel="noopener">Open the CRM</a>
+      <a class="button" href="https://portal.shantekelleyrealty.com/client.html" target="_blank" rel="noopener">Open the Client Portal</a>
     </p>
-    <p class="hint">Both live in the Library in Muse. These open the Library's Artifacts page, where you will see Kelley's Properties and the Client Portal.</p>
+    <p class="hint">Both open on the portal. The first opens the CRM, the second opens the client view.</p>
     <div id="clientList"></div>
     <p class="brief-actions">
       <button class="button button-light" id="signOut" type="button">Sign out</button>
@@ -174,14 +174,14 @@
     });
   }
 
-  function money(n) { return '$' + n.toLocaleString('en-US') + '/mo'; }
+  function money(n, sale) { return '$' + n.toLocaleString('en-US') + (sale ? '' : '/mo'); }
 
-  function homeCard(home) {
+  function homeCard(home, sale) {
     var el = document.createElement('article');
     el.className = 'home-card';
     var price = document.createElement('p');
     price.className = 'price';
-    price.textContent = money(home.rent);
+    price.textContent = money(home.rent, sale);
     el.appendChild(price);
     var title = document.createElement('h3');
     title.textContent = home.address;
@@ -192,7 +192,11 @@
       el.appendChild(city);
     }
     var facts = document.createElement('p');
-    facts.textContent = home.beds + ' bed, ' + home.baths + ' bath' + (home.sqft ? ', ' + home.sqft.toLocaleString('en-US') + ' sq ft' : '');
+    var factParts = [];
+    if (home.beds != null) { factParts.push(home.beds + ' bed'); }
+    if (home.baths != null) { factParts.push(home.baths + ' bath'); }
+    if (home.sqft) { factParts.push(home.sqft.toLocaleString('en-US') + ' sq ft'); }
+    facts.textContent = factParts.join(', ');
     el.appendChild(facts);
     if (home.badge) {
       var badge = document.createElement('span');
@@ -259,7 +263,7 @@
     block.appendChild(count);
     var cards = document.createElement('div');
     cards.className = 'home-cards';
-    client.homes.forEach(function (home) { cards.appendChild(homeCard(home)); });
+    client.homes.forEach(function (home) { cards.appendChild(homeCard(home, client.searchType === 'buy')); });
     block.appendChild(cards);
     return block;
   }
