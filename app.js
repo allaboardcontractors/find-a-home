@@ -595,6 +595,38 @@
     sfd.set("time", pickedTime + " Central");
     sfd.set("_subject", "Booking request, " + service + ", " + $("bName").value.trim());
     fetch("https://formsubmit.co/ajax/shantekelley75@gmail.com", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(Object.fromEntries(sfd)) }).catch(function () {});
+    /* The Message Shante box is the same private chat used in the client
+       account. It only writes the message. It never reads a thread back
+       on this public page. The booking email above still carries the
+       note field, so the calendar watch keeps working as before. */
+    var chatMessage = $("bNote").value.trim();
+    var chatStatus = $("bookingChatStatus");
+    if (chatMessage) {
+      if (chatStatus) { chatStatus.textContent = "Sending your message to Shante."; chatStatus.hidden = false; }
+      var botField = document.querySelector("#bookingForm [name='bot-field']");
+      fetch("https://portal.shantekelleyrealty.com/api/booking-message", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: $("bName").value.trim(),
+          email: $("bEmail").value.trim(),
+          phone: $("bPhone").value.trim(),
+          service: service,
+          day: dayText,
+          time: pickedTime + " Central",
+          message: chatMessage,
+          botField: botField ? botField.value : ""
+        })
+      }).then(function (r) {
+        if (!r.ok) throw new Error("chat message failed");
+        if (chatStatus) chatStatus.textContent = "Message sent to Shante.";
+      }).catch(function () {
+        if (chatStatus) chatStatus.textContent = "Your chat message did not go through. Please email or text Shante your message.";
+      });
+    } else if (chatStatus) {
+      chatStatus.hidden = true;
+      chatStatus.textContent = "";
+    }
   }
   on($("requestBooking"), "click", function () {
     buildBookable();

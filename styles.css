@@ -73,6 +73,11 @@ a.site-name { text-decoration: none; display: block; }
 .fieldset, fieldset.field { border: 0; padding: 0; margin-left: 0; margin-right: 0; }
 input, select, textarea { width: 100%; font: inherit; padding: 11px 12px; border: 1px solid #999; border-radius: 8px; background: var(--surface); color: var(--ink); }
 input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); border-color: var(--gold-deep); }
+.booking-chat { background: #f7f2e9; border: 1px solid #e8e2d4; border-radius: 10px; padding: 14px; }
+.booking-chat label { margin-bottom: 4px; }
+.booking-chat-hint { margin: 0 0 10px; }
+.booking-chat textarea { background: #ffffff; border-color: #b9b0a0; border-radius: 8px; resize: vertical; }
+.booking-chat-status { margin: 10px 0 0; font-weight: 600; }
 .hint { font-size: 0.9rem; color: var(--muted); margin: 6px 0 0; }
 .sent-panel { background: var(--surface2); border: 2px solid var(--gold); border-radius: 12px; padding: 22px; margin-top: 18px; }
 .sent-panel h3 { color: var(--gold-deep); margin-bottom: 8px; }
