@@ -487,11 +487,24 @@
     return daySlots(d).some(function (t) { return !slotBusy(d, TIME_HOURS[t]); });
   }
   function startOfDay(d) { var x = new Date(d); x.setHours(0, 0, 0, 0); return x; }
+  function chicagoToday() {
+    var parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(new Date());
+    var get = function (type) {
+      var part = parts.find(function (x) { return x.type === type; });
+      return part ? Number(part.value) : 0;
+    };
+    return new Date(get("year"), get("month") - 1, get("day"));
+  }
   function buildBookable() {
     bookable = [];
-    var d = startOfDay(new Date());
+    var today = chicagoToday();
+    var lastBookable = startOfDay(today);
+    lastBookable.setDate(lastBookable.getDate() + 30);
+    var d = startOfDay(today);
     d.setDate(d.getDate() + 1);
-    while (bookable.length < 12) {
+    while (d <= lastBookable) {
       bookable.push(startOfDay(d));
       d.setDate(d.getDate() + 1);
     }
@@ -583,7 +596,8 @@
     fetch("https://formsubmit.co/ajax/shantekelley75@gmail.com", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(Object.fromEntries(sfd)) }).catch(function () {});
   }
   on($("requestBooking"), "click", function () {
-    var ok = pickedDay && pickedTime && validContact($("bName").value, $("bPhone").value, $("bEmail").value);
+    buildBookable();
+    var ok = pickedDay && isBookable(pickedDay) && pickedTime && validContact($("bName").value, $("bPhone").value, $("bEmail").value);
     text($("bookingError"), BOOKING_ERROR_DEFAULT);
     $("bookingError").hidden = !!ok;
     if (!ok) return;
