@@ -422,16 +422,17 @@
   }
 
   /* Booking */
-  var TIMES = ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM"];
-  var TIME_HOURS = {"9:00 AM": 9, "10:00 AM": 10, "11:00 AM": 11, "12:00 PM": 12, "1:00 PM": 13, "2:00 PM": 14, "3:00 PM": 15, "4:00 PM": 16};
-  /* Hours by day. Weekdays offer 11 AM to 1 PM and 4 to 5 PM, starting
-     Monday Nov 30. During the Christmas break, Dec 19 2026 through
-     Jan 4 2027, weekdays offer 10 AM to 5 PM. Sundays offer 2 to 5 PM
-     only. Saturdays keep the seven slots they always had. */
-  var WEEKDAY_TIMES = ["11:00 AM", "12:00 PM", "4:00 PM"];
-  var CHRISTMAS_TIMES = ["10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM"];
+  var TIMES = ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:30 PM"];
+  var TIME_MINUTES = {"9:00 AM": 540, "10:00 AM": 600, "11:00 AM": 660, "12:00 PM": 720, "1:00 PM": 780, "2:00 PM": 840, "3:00 PM": 900, "4:00 PM": 960, "5:30 PM": 1050};
+  /* Hours by day. Weekdays offer 11 AM, 12 PM, 4 PM and 5:30 PM.
+     During the Christmas break, Dec 19 2026 through Jan 4 2027,
+     weekdays offer 10 AM through 4 PM and 5:30 PM. Sundays offer
+     2, 3 and 4 PM only, so tours end by 5 PM. Saturdays offer
+     9, 10 and 11 AM and 1, 2, 3, 4 and 5:30 PM. */
+  var WEEKDAY_TIMES = ["11:00 AM", "12:00 PM", "4:00 PM", "5:30 PM"];
+  var CHRISTMAS_TIMES = ["10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:30 PM"];
   var SUNDAY_TIMES = ["2:00 PM", "3:00 PM", "4:00 PM"];
-  var SATURDAY_TIMES = ["9:00 AM", "10:00 AM", "11:00 AM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM"];
+  var SATURDAY_TIMES = ["9:00 AM", "10:00 AM", "11:00 AM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:30 PM"];
   function daySlots(d) {
     if (!d) return TIMES;
     var day = d.getDay();
@@ -477,14 +478,14 @@
     var timeout = new Promise(function (resolve) { setTimeout(function () { resolve(busyBlocks); }, 5000); });
     return Promise.race([fresh, timeout]);
   }
-  function slotBusy(d, hour) {
-    if (d.getDay() === 0 && hour < 14) return true;
-    var s = new Date(d); s.setHours(hour, 0, 0, 0);
-    var e = new Date(d); e.setHours(hour + 1, 0, 0, 0);
+  function slotBusy(d, minutes) {
+    if (d.getDay() === 0 && minutes < 14 * 60) return true;
+    var s = new Date(d); s.setHours(Math.floor(minutes / 60), minutes % 60, 0, 0);
+    var e = new Date(s.getTime() + 60 * 60 * 1000);
     return busyBlocks.some(function (b) { return s < b.end && b.start < e; });
   }
   function hasFreeSlot(d) {
-    return daySlots(d).some(function (t) { return !slotBusy(d, TIME_HOURS[t]); });
+    return daySlots(d).some(function (t) { return !slotBusy(d, TIME_MINUTES[t]); });
   }
   function startOfDay(d) { var x = new Date(d); x.setHours(0, 0, 0, 0); return x; }
   function chicagoToday() {
@@ -546,7 +547,7 @@
       var btn = document.createElement("button");
       btn.type = "button"; btn.className = "pill";
       btn.textContent = t;
-      btn.disabled = !pickedDay || slotBusy(pickedDay, TIME_HOURS[t]);
+      btn.disabled = !pickedDay || slotBusy(pickedDay, TIME_MINUTES[t]);
       if (pickedTime === t) btn.classList.add("active");
       btn.addEventListener("click", function () {
         pickedTime = t; renderTimes();
@@ -605,7 +606,7 @@
     if (btn) { btn.disabled = true; btn.textContent = "Checking that time..."; }
     var finish = function () { if (btn) { btn.disabled = false; btn.textContent = "Request this booking"; } };
     refreshBusy().catch(function () { return busyBlocks; }).then(function () {
-      if (slotBusy(pickedDay, TIME_HOURS[pickedTime])) {
+      if (slotBusy(pickedDay, TIME_MINUTES[pickedTime])) {
         pickedTime = null;
         text($("bookingError"), BOOKING_BUSY_ERROR);
         $("bookingError").hidden = false;
