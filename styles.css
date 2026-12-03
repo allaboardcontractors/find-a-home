@@ -153,3 +153,8 @@ a.badge { text-decoration: none; cursor: pointer; background: var(--gold); }
 @media (max-width: 700px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 480px) { .gallery-grid { grid-template-columns: 1fr; } }
 .gallery-item img { width: 100%; height: 320px; object-fit: cover; border-radius: 12px; border: 1px solid var(--silver); box-shadow: 0 0 0 1px var(--gold); display: block; }
+
+.sms-consent label { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+.sms-consent input { width: auto; margin-top: 7px; flex: 0 0 auto; }
+.legal-copy { max-width: 860px; }
+.legal-copy h2 { margin-top: 34px; }
