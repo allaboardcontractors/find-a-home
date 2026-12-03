@@ -5,12 +5,63 @@
   /* CUTOVER (Nov 29 2026): the Find a Home form creates the CRM client
      record directly through this intake endpoint instead of only
      emailing Shante for a hand set up portal account. Prod URL. */
-  var CRM_INTAKE_URL = "https://kelley-crm.pages.dev/api/intake";
+  var CRM_INTAKE_URL = "https://portal.shantekelleyrealty.com/api/intake";
   var SMS_CONSENT_WORDING = "Yes, text me about my home search. I agree Shante Kelley Realty may send me texts about homes, tours, account updates, and follow ups at the number I gave. Message frequency varies. Message and data rates may apply. Reply STOP to opt out and HELP for help. Consent is not required to buy or rent a home.";
   var CRM_CLIENT_URL = "https://portal.shantekelleyrealty.com/client";
   var $ = function (id) { return document.getElementById(id); };
   function on(el, ev, fn) { if (el) el.addEventListener(ev, fn); }
   function text(el, value) { if (el) el.textContent = value; }
+
+  function showDuplicateAccountPopup(matchedBy, accountHidden, onContinue) {
+    var old = $("duplicateAccountPopup");
+    if (old) old.remove();
+    var overlay = document.createElement("div");
+    overlay.id = "duplicateAccountPopup";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box";
+    var box = document.createElement("div");
+    box.style.cssText = "background:#fff;color:#111;max-width:460px;width:100%;border-radius:16px;padding:24px;box-sizing:border-box;box-shadow:0 18px 50px rgba(0,0,0,.35);font-family:inherit";
+    var title = document.createElement("h2");
+    title.textContent = "You already have an account";
+    title.style.cssText = "margin:0 0 12px;font-size:26px;line-height:1.15";
+    var text = document.createElement("p");
+    text.textContent = "The " + (matchedBy || "information") + " you entered already belongs to an account with Shante Kelley Realty. A second account will not be created." + (accountHidden ? " Continuing will wake your existing account back up." : " You can sign in to your existing account, or continue and update that same account with this form.");
+    text.style.cssText = "margin:0 0 20px;line-height:1.5";
+    var actions = document.createElement("div");
+    actions.style.cssText = "display:flex;flex-wrap:wrap;gap:10px";
+    var signIn = document.createElement("a");
+    signIn.href = CRM_CLIENT_URL;
+    signIn.textContent = "Sign in to my account";
+    signIn.style.cssText = "display:inline-block;background:#111;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 18px";
+    var cont = document.createElement("button");
+    cont.type = "button";
+    cont.textContent = accountHidden ? "Wake and update my account" : "Continue with my existing account";
+    cont.style.cssText = "background:#c9a227;color:#111;border:0;font-weight:700;border-radius:999px;padding:12px 18px;cursor:pointer";
+    var cancel = document.createElement("button");
+    cancel.type = "button";
+    cancel.textContent = "Cancel";
+    cancel.style.cssText = "background:#fff;color:#111;border:1px solid #bbb;font-weight:700;border-radius:999px;padding:12px 18px;cursor:pointer";
+    cont.addEventListener("click", function () { overlay.remove(); onContinue(); });
+    cancel.addEventListener("click", function () { overlay.remove(); });
+    overlay.addEventListener("click", function (e) { if (e.target === overlay) overlay.remove(); });
+    actions.appendChild(signIn);
+    actions.appendChild(cont);
+    actions.appendChild(cancel);
+    box.appendChild(title);
+    box.appendChild(text);
+    box.appendChild(actions);
+    overlay.appendChild(box);
+    document.body.appendChild(overlay);
+    cont.focus();
+  }
+  function checkDuplicateAccount(email, phone) {
+    return fetch(CRM_INTAKE_URL.replace(/\/intake$/, "/duplicate-check"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ email: email, phone: phone })
+    }).then(function (r) { return r.ok ? r.json() : { duplicate: false }; }).catch(function () { return { duplicate: false }; });
+  }
 
   /* Finder form */
   var RENT_BUDGETS = ["Under $1,200/mo", "$1,200 to $1,500/mo", "$1,500 to $1,800/mo", "$1,800 to $2,200/mo", "$2,200 to $2,800/mo", "$2,800+/mo"];
@@ -173,6 +224,20 @@
     if (sendBtn && sendBtn.disabled) { return; }
     if (!validFinder()) { $("finderError").hidden = false; return; }
     $("finderError").hidden = true;
+    if (!finderForm.dataset.duplicateChecked) {
+      checkDuplicateAccount($("fEmail").value.trim(), $("fPhone").value.trim()).then(function (dup) {
+        if (dup && dup.duplicate) {
+          showDuplicateAccountPopup(dup.matchedBy, dup.accountHidden, function () {
+            finderForm.dataset.duplicateChecked = "1";
+            finderForm.requestSubmit();
+          });
+        } else {
+          finderForm.dataset.duplicateChecked = "1";
+          finderForm.requestSubmit();
+        }
+      });
+      return;
+    }
     if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = "Sending..."; }
     /* CUTOVER: create the CRM client record first. The intake endpoint
        merges on a matching email or phone, so a returning visitor never
@@ -753,6 +818,20 @@
       e.preventDefault();
       if (!acctValid()) { $("accountError").hidden = false; return; }
       $("accountError").hidden = true;
+      if (!form.dataset.duplicateChecked) {
+        checkDuplicateAccount($("aEmail").value.trim(), $("aPhone").value.trim()).then(function (dup) {
+          if (dup && dup.duplicate) {
+            showDuplicateAccountPopup(dup.matchedBy, dup.accountHidden, function () {
+              form.dataset.duplicateChecked = "1";
+              form.requestSubmit();
+            });
+          } else {
+            form.dataset.duplicateChecked = "1";
+            form.requestSubmit();
+          }
+        });
+        return;
+      }
       var data = { firstName: $("aFirst").value.trim(), lastName: $("aLast").value.trim(), email: $("aEmail").value.trim(), phone: $("aPhone").value.trim(), cityZip: $("aCity").value.trim(), goal: $("aGoal").value, maxPrice: $("aPrice").value.trim() };
       try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (err) {}
       /* CUTOVER: create the CRM client record directly. The FormSubmit
