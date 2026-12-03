@@ -6,6 +6,7 @@
      record directly through this intake endpoint instead of only
      emailing Shante for a hand set up portal account. Prod URL. */
   var CRM_INTAKE_URL = "https://kelley-crm.pages.dev/api/intake";
+  var SMS_CONSENT_WORDING = "Yes, text me about my home search. I agree Shante Kelley Realty may send me texts about homes, tours, account updates, and follow ups at the number I gave. Message frequency varies. Message and data rates may apply. Reply STOP to opt out and HELP for help. Consent is not required to buy or rent a home.";
   var CRM_CLIENT_URL = "https://portal.shantekelleyrealty.com/client";
   var $ = function (id) { return document.getElementById(id); };
   function on(el, ev, fn) { if (el) el.addEventListener(ev, fn); }
@@ -182,6 +183,8 @@
       lastName: $("fLastName").value.trim(),
       email: $("fEmail").value.trim(),
       phone: $("fPhone").value.trim(),
+      smsConsent: !!($("fSmsConsent") && $("fSmsConsent").checked),
+      smsConsentWording: $("fSmsConsent") && $("fSmsConsent").checked ? SMS_CONSENT_WORDING : null,
       goal: goal,
       budget: budgetSelect.value,
       bedrooms: beds,
@@ -199,6 +202,8 @@
     };
     var fd = new FormData(finderForm);
     fd.set("brief", briefText());
+    fd.set("smsConsent", $("fSmsConsent") && $("fSmsConsent").checked ? "yes" : "no");
+    if ($("fSmsConsent") && $("fSmsConsent").checked) fd.set("smsConsentWording", SMS_CONSENT_WORDING);
     fd.set("_subject", "New home search application");
     fd.set("_template", "basic");
     fd.set("_captcha", "false");
