@@ -21,6 +21,7 @@
   var goal = "Rent";
   var beds = "3";
   var baths = "2";
+  var homeType = "House";
   var budgetSelect = $("fBudget");
 
   function fillBudgets(list) {
@@ -69,6 +70,7 @@
     lines.push("Looking to: " + goal);
     lines.push("Budget: " + (budgetSelect.value || "Not added yet"));
     lines.push("Bedrooms: " + beds + "  Bathrooms: " + baths);
+    lines.push("Home type: " + homeType);
     var land = landAcresVal();
     if (land) lines.push("Land: at least " + land + " acres");
     var sqft = houseSqftVal();
@@ -119,6 +121,7 @@
     text($("briefGoal"), goal);
     text($("briefBudget"), budgetSelect.value || "Not added yet");
     text($("briefBeds"), beds + " bed, " + baths + " bath");
+    text($("briefHomeType"), homeType);
     text($("briefLand"), landAcresVal() ? "At least " + landAcresVal() + " acres" : "Not added yet");
     text($("briefHouse"), houseSqftVal() ? "At least " + commaNum(houseSqftVal()) + " sq ft" : "Not added yet");
     text($("briefAreas"), areas.length ? areas.join(", ") : "Not chosen yet");
@@ -146,6 +149,7 @@
   });
   pillGroup("bedPills", "data-value", function (v) { beds = v; updateBrief(); });
   pillGroup("bathPills", "data-value", function (v) { baths = v; updateBrief(); });
+  pillGroup("homeTypePills", "data-value", function (v) { homeType = v; updateBrief(); });
   ["fFirstName", "fLastName", "fPhone", "fEmail", "fMove", "fPetDetails", "fCredit", "fIncome", "fNotes", "fEvictionYear", "fLandAcres", "fHouseSqft"].forEach(function (id) { on($(id), "input", updateBrief); });
   on(budgetSelect, "change", updateBrief);
   on($("fPets"), "change", updateBrief);
@@ -189,6 +193,7 @@
       budget: budgetSelect.value,
       bedrooms: beds,
       baths: baths,
+      homeType: homeType,
       areas: checkedValues("area"),
       moveDate: $("fMove").value,
       pets: petsText,

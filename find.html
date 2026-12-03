@@ -127,6 +127,14 @@
               <button type="button" data-value="4+" class="pill">4+</button>
             </div>
           </fieldset>
+          <fieldset class="field">
+            <legend>Home type</legend>
+            <div class="pills" id="homeTypePills">
+              <button type="button" data-value="House" class="pill active" aria-pressed="true">House</button>
+              <button type="button" data-value="Condo" class="pill" aria-pressed="false">Condo</button>
+              <button type="button" data-value="Apartment" class="pill" aria-pressed="false">Apartment</button>
+            </div>
+          </fieldset>
           <div class="field">
             <label for="fLandAcres">Minimum land size (acres)</label>
             <input id="fLandAcres" name="landAcres" type="text" inputmode="decimal" placeholder="Example: 3">
@@ -209,6 +217,7 @@
             <dt>Looking to</dt><dd id="briefGoal">Rent</dd>
             <dt>Budget</dt><dd id="briefBudget">Not added yet</dd>
             <dt>Bedrooms and baths</dt><dd id="briefBeds">3 bed, 2 bath</dd>
+            <dt>Home type</dt><dd id="briefHomeType">House</dd>
             <dt>Land size</dt><dd id="briefLand">Not added yet</dd>
             <dt>House size</dt><dd id="briefHouse">Not added yet</dd>
             <dt>Areas</dt><dd id="briefAreas">Not chosen yet</dd>
