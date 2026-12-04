@@ -151,7 +151,8 @@
           </fieldset>
           <div class="field">
             <label for="fPets">Pets</label>
-            <select id="fPets" name="pets">
+            <select id="fPets" name="pets" required>
+              <option value="">Choose one</option>
               <option>No pets</option>
               <option>Dog(s)</option>
               <option>Cat(s)</option>
@@ -205,7 +206,7 @@
           </p>
           <div id="briefSent" class="sent-panel" hidden>
             <h3 id="briefSentTitle">Thank you. Your search was sent.</h3>
-            <p>Your client account is set up. Shante will be in touch at the email you gave, and your welcome email has your client code so you can sign in and see your homes.</p>
+            <p id="briefSentText">Your client account is set up. Shante will be in touch at the email you gave, and your welcome email has your client code so you can sign in and see your homes.</p>
             <p>If you do not hear from her within one business day, call or text 832 272 0861.</p>
           </div>
           <p class="error" id="sendError" role="alert" hidden>Something went wrong sending this. Please try again, or email Shante at info@shantekelleyrealty.com.</p>
@@ -263,6 +264,6 @@
   </div>
 </footer>
 
-<script src="app.js?v=22"></script>
+<script src="app.js?v=23"></script>
 </body>
 </html>

@@ -161,6 +161,7 @@
       && budgetSelect.value
       && $("fMove").value
       && checkedValues("area").length > 0
+      && $("fPets").value
       && $("fCredit").value.trim()
       && $("fIncome").value.trim()
       && $("fHistory").value
@@ -277,16 +278,21 @@
     fd.set("_subject", "New home search application");
     fd.set("_template", "basic");
     fd.set("_captcha", "false");
-    fd.set("_autoresponse", "Thank you. Your home search was sent to Shante Kelley. Your client account is set up. Watch for a welcome email with your client code so you can sign in and see your homes. If you do not hear from her within one business day, call or text 832 272 0861.");
+    fd.set("_autoresponse", "Thank you. Your home search was sent to Shante Kelley. If you do not hear from her within one business day, call or text 832 272 0861.");
     function sendCopy(intakeNote) {
       fd.set("crmIntake", intakeNote);
       return fetch("https://formsubmit.co/ajax/shantekelley75@gmail.com", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(Object.fromEntries(fd)) });
     }
-    function showSent() {
+    function showSent(intake) {
       if (sendBtn) { sendBtn.textContent = "Sent"; }
       var firstName = $("fFirstName").value.trim();
       var panelTitle = $("briefSentTitle");
       if (panelTitle && firstName) { panelTitle.textContent = "Thank you, " + firstName + ". Your search was sent."; }
+      var panelText = $("briefSentText");
+      if (panelText && intake && intake.accountActive === false) {
+        var missing = (intake.missingDetails || []).join(", ");
+        panelText.textContent = "Your details are saved, but your account is not set up yet. Still missing: " + missing + ". Please answer those and send the form again so your account can be set up.";
+      }
       var panel = $("briefSent");
       if (panel) { panel.hidden = false; panel.scrollIntoView({ behavior: "smooth", block: "center" }); }
       Array.prototype.forEach.call(finderForm.elements, function (el) { el.disabled = true; });
@@ -302,7 +308,12 @@
         var note = res.ok
           ? ("CRM client record " + (res.data.merged ? "merged" : "created") + ", id " + res.data.crmId)
           : "CRM intake FAILED, create the client record by hand";
-        return sendCopy(note).then(function (r) { if (!r.ok) throw new Error("send failed"); showSent(); });
+        if (res.ok && res.data.accountActive) {
+          fd.set("_autoresponse", "Thank you. Your home search was sent to Shante Kelley. Your client account is set up. Watch for a welcome email with your client code so you can sign in and see your homes. If you do not hear from her within one business day, call or text 832 272 0861.");
+        } else if (res.ok && res.data.missingDetails && res.data.missingDetails.length) {
+          fd.set("_autoresponse", "Thank you. Your details were sent to Shante Kelley, but your account is not set up yet. Still missing: " + res.data.missingDetails.join(", ") + ". Please answer those on the Find a Home form so your account can be set up.");
+        }
+        return sendCopy(note).then(function (r) { if (!r.ok) throw new Error("send failed"); showSent(res.data); });
       })
       .catch(function () { showFailed(); });
   });
@@ -844,7 +855,16 @@
         budget: data.maxPrice, areas: data.cityZip ? [data.cityZip] : []
       };
       fetch(CRM_INTAKE_URL, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(intakeAccount) })
-        .then(function (r) { if (!r.ok) throw new Error("intake failed"); $("accountSaved").hidden = false; $("accountSaved").scrollIntoView({ behavior: "smooth", block: "nearest" }); })
+        .then(function (r) { if (!r.ok) throw new Error("intake failed"); return r.json(); })
+        .then(function (d) {
+          var el = $("accountSaved");
+          if (d && d.accountActive) {
+            el.textContent = "Your account is set up, and your welcome email has your client code so you can sign in and see your homes. Your name, phone, and email will already be filled in on the Find a Home and Book a Time pages when you come back on this device.";
+          } else if (d && d.missingDetails && d.missingDetails.length) {
+            el.textContent = "Your details are saved, but your account is not set up yet. Still missing: " + d.missingDetails.join(", ") + ". Please answer those on the Find a Home form so your account can be set up.";
+          }
+          el.hidden = false; el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        })
         .catch(function () {
           var fd = new FormData(form);
           fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(fd).toString() })
