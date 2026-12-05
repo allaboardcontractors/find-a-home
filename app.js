@@ -306,8 +306,8 @@
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }).catch(function () { return { ok: false, data: {} }; }); }, function () { return { ok: false, data: {} }; })
       .then(function (res) {
         var note = res.ok
-          ? ("CRM client record " + (res.data.merged ? "merged" : "created") + ", id " + res.data.crmId)
-          : "CRM intake FAILED, create the client record by hand";
+          ? ("Client record " + (res.data.merged ? "merged" : "created"))
+          : "Client record intake FAILED, create the client record by hand";
         if (res.ok && res.data.accountActive) {
           fd.set("_autoresponse", "Thank you. Your home search was sent to Shante Kelley. Your client account is set up. Watch for a welcome email with your client code so you can sign in and see your homes. If you do not hear from her within one business day, call or text 832 272 0861.");
         } else if (res.ok && res.data.missingDetails && res.data.missingDetails.length) {
