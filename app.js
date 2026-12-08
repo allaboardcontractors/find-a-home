@@ -171,7 +171,6 @@
       && $("fCredit").value.trim()
       && $("fIncome").value.trim()
       && $("fHistory").value
-      && $("fSection8Voucher").value
       && ($("fHistory").value !== "Have been evicted before" || $("fEvictionYear").value.trim());
   }
   function updateBrief() {
