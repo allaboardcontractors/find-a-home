@@ -191,6 +191,21 @@
             <input id="fEvictionYear" name="evictionYear" type="text" inputmode="numeric" placeholder="Example: 2023">
             <p class="hint">This helps Shante know how long ago it was.</p>
           </div>
+          <div class="field">
+            <label for="fSection8Voucher">Section 8 / Housing Choice Voucher</label>
+            <select id="fSection8Voucher" name="section8Voucher" required>
+              <option value="">Choose one</option>
+              <option>Yes, I have a Section 8 / Housing Choice Voucher</option>
+              <option>No, I do not have Section 8</option>
+              <option>I applied / I am on the waiting list</option>
+            </select>
+            <p class="hint">This helps Shante match you with homes and apartments that accept your voucher.</p>
+          </div>
+          <div class="field" id="fSection8DetailsWrap" hidden>
+            <label for="fSection8Details">Voucher details</label>
+            <input id="fSection8Details" name="section8Details" type="text" placeholder="Example: 2 bedroom voucher, $1,400">
+            <p class="hint">Add your voucher bedroom size and amount if you know them.</p>
+          </div>
           <fieldset class="field">
             <legend>Must haves</legend>
             <div class="checks" id="mustChecks"></div>
@@ -227,6 +242,7 @@
             <dt>Credit score</dt><dd id="briefCredit">Not added yet</dd>
             <dt>Monthly income</dt><dd id="briefIncome">Not added yet</dd>
             <dt>Rental history</dt><dd id="briefHistory">Not added yet</dd>
+            <dt>Section 8 voucher</dt><dd id="briefSection8">Not added yet</dd>
             <dt>Must haves</dt><dd id="briefMust">None chosen yet</dd>
           </dl>
           <p id="briefNotes" class="brief-notes" hidden></p>
@@ -264,6 +280,6 @@
   </div>
 </footer>
 
-<script src="app.js?v=23"></script>
+<script src="app.js?v=24"></script>
 </body>
 </html>

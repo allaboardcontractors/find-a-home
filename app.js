@@ -132,6 +132,7 @@
     lines.push("Credit score: " + ($("fCredit").value.trim() || "Not added yet"));
     lines.push("Monthly income: " + ($("fIncome").value.trim() || "Not added yet"));
     lines.push("Rental history: " + ($("fHistory").value || "Not added yet") + evictionYearSuffix());
+    lines.push("Section 8 voucher: " + section8Text());
     lines.push("Must haves: " + (musts.length ? musts.join(", ") : "None chosen yet"));
     if ($("fNotes").value.trim()) lines.push("Notes: " + $("fNotes").value.trim());
     lines.push("Phone: " + ($("fPhone").value.trim() || "[phone not added yet]"));
@@ -142,6 +143,11 @@
     var digits = phone.replace(/\D/g, "");
     var phoneOk = digits.length === 10 || (digits.length === 11 && digits.charAt(0) === "1");
     return name.trim().length > 1 && phoneOk && /.+@.+\..+/.test(email.trim());
+  }
+  function section8Text() {
+    var value = $("fSection8Voucher") ? $("fSection8Voucher").value : "";
+    var details = $("fSection8Details") ? $("fSection8Details").value.trim() : "";
+    return (value || "Not added yet") + (details ? " (" + details + ")" : "");
   }
   function evictionYearSuffix() {
     var y = $("fEvictionYear") ? $("fEvictionYear").value.trim() : "";
@@ -165,6 +171,7 @@
       && $("fCredit").value.trim()
       && $("fIncome").value.trim()
       && $("fHistory").value
+      && $("fSection8Voucher").value
       && ($("fHistory").value !== "Have been evicted before" || $("fEvictionYear").value.trim());
   }
   function updateBrief() {
@@ -182,6 +189,9 @@
     text($("briefCredit"), $("fCredit").value.trim() || "Not added yet");
     text($("briefIncome"), $("fIncome").value.trim() || "Not added yet");
     text($("briefHistory"), ($("fHistory").value || "Not added yet") + evictionYearSuffix());
+    text($("briefSection8"), section8Text());
+    var section8Wrap = $("fSection8DetailsWrap");
+    if (section8Wrap) section8Wrap.hidden = !/^(Yes|I applied)/.test($("fSection8Voucher").value);
     var evWrap = $("fEvictionYearWrap");
     if (evWrap) evWrap.hidden = $("fHistory").value !== "Have been evicted before";
     text($("briefMust"), musts.length ? musts.join(", ") : "None chosen yet");
@@ -202,7 +212,7 @@
   pillGroup("bedPills", "data-value", function (v) { beds = v; updateBrief(); });
   pillGroup("bathPills", "data-value", function (v) { baths = v; updateBrief(); });
   pillGroup("homeTypePills", "data-value", function (v) { homeType = v; updateBrief(); });
-  ["fFirstName", "fLastName", "fPhone", "fEmail", "fMove", "fPetDetails", "fCredit", "fIncome", "fNotes", "fEvictionYear", "fLandAcres", "fHouseSqft"].forEach(function (id) { on($(id), "input", updateBrief); });
+  ["fFirstName", "fLastName", "fPhone", "fEmail", "fMove", "fPetDetails", "fCredit", "fIncome", "fSection8Details", "fNotes", "fEvictionYear", "fLandAcres", "fHouseSqft"].forEach(function (id) { on($(id), "input", updateBrief); });
   on(budgetSelect, "change", updateBrief);
   on($("fPets"), "change", updateBrief);
   document.addEventListener("change", updateBrief);
@@ -266,6 +276,7 @@
       credit: $("fCredit").value.trim(),
       income: $("fIncome").value.trim(),
       rentalHistory: $("fHistory").value + evictionYearSuffix(),
+      section8Voucher: section8Text(),
       mustHaves: checkedValues("must"),
       notes: $("fNotes").value.trim(),
       landAcres: landAcresVal(),
