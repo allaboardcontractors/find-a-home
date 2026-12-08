@@ -455,7 +455,6 @@
   /* Homes list */
   var HOMES = [
     { price: 479000, priceText: "$479,000", address: "13502 Sorghum Dr", cityLine: "Rosharon, TX 77583", beds: 4, baths: "3.5", sqft: "3,539 sq ft", built: "Built 2016", mls: "61220321", badge: "Active, verified Nov 14, 2026", badgeWarn: false, detail: "$1,000 bonus to the agent who brings a buyer and closes by Dec 31, 2026", credit: "Listing courtesy Cindy Kleist, LoKation Real Estate", keywords: "rosharon lakes of savannah sorghum" },
-    { price: 250000, priceText: "$250,000", address: "1619 Bonnie Lea Ln", cityLine: "Fresno, TX 77545", beds: 3, baths: "2", sqft: "1,659 sq ft", built: "Built 1994", mls: "80894059", badge: "Teal Run", badgeWarn: false, detail: "In the Teal Run community", credit: "Listing courtesy Shantel Lofton, Jireh MP Realty", keywords: "fresno teal run bonnie lea" },
     { price: 346000, priceText: "$346,000", address: "1306 Grove St", cityLine: "Houston, TX 77020", beds: 3, baths: "2.5", sqft: "1,876 sq ft", built: "Built 2026", mls: "86667600", badge: "Status to be confirmed with Shante before showing", badgeWarn: true, detail: "2 car garage. No HOA.", credit: "Listing courtesy Michael Muniz, Yellow Brick Realty TX LLC", keywords: "houston grove" }
   ];
   function renderHomes() {
