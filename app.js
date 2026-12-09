@@ -299,9 +299,14 @@
       var panelTitle = $("briefSentTitle");
       if (panelTitle && firstName) { panelTitle.textContent = "Thank you, " + firstName + ". Your search was sent."; }
       var panelText = $("briefSentText");
-      if (panelText && intake && intake.accountActive === false) {
+      if (panelText && intake && intake.accountActive === false && intake.verificationRequired) {
         var missing = (intake.missingDetails || []).join(", ");
-        panelText.textContent = "Your details are saved, but your account is not set up yet. Still missing: " + missing + ". Please answer those and send the form again so your account can be set up.";
+        panelText.textContent = missing
+          ? "Check your email and verify it with the link or code we sent. Your account is not set up yet. Still missing: " + missing + ". Please answer those and send the form again so your account can be set up."
+          : "Check your email and verify it with the link or code we sent. Your account is set up as soon as your email is verified, and your welcome email will have your client code so you can sign in and see your homes.";
+      } else if (panelText && intake && intake.accountActive === false) {
+        var missing2 = (intake.missingDetails || []).join(", ");
+        panelText.textContent = "Your details are saved, but your account is not set up yet. Still missing: " + missing2 + ". Please answer those and send the form again so your account can be set up.";
       }
       var panel = $("briefSent");
       if (panel) { panel.hidden = false; panel.scrollIntoView({ behavior: "smooth", block: "center" }); }
@@ -320,6 +325,8 @@
           : "Client record intake FAILED, create the client record by hand";
         if (res.ok && res.data.accountActive) {
           fd.set("_autoresponse", "Thank you. Your home search was sent to Shante Kelley. Your client account is set up. Watch for a welcome email with your client code so you can sign in and see your homes. If you do not hear from her within one business day, call or text 832 272 0861.");
+        } else if (res.ok && res.data.verificationRequired) {
+          fd.set("_autoresponse", "Thank you. Your home search was sent to Shante Kelley. Check your email and verify it with the link or code in the verification email. Your account is set up as soon as your email is verified. If you do not hear from her within one business day, call or text 832 272 0861.");
         } else if (res.ok && res.data.missingDetails && res.data.missingDetails.length) {
           fd.set("_autoresponse", "Thank you. Your details were sent to Shante Kelley, but your account is not set up yet. Still missing: " + res.data.missingDetails.join(", ") + ". Please answer those on the Find a Home form so your account can be set up.");
         }
@@ -869,6 +876,8 @@
           var el = $("accountSaved");
           if (d && d.accountActive) {
             el.textContent = "Your account is set up, and your welcome email has your client code so you can sign in and see your homes. Your name, phone, and email will already be filled in on the Find a Home and Book a Time pages when you come back on this device.";
+          } else if (d && d.verificationRequired) {
+            el.textContent = "Check your email and verify it with the link or code we sent. Your account is set up as soon as your email is verified. Your name, phone, and email will already be filled in on the Find a Home and Book a Time pages when you come back on this device.";
           } else if (d && d.missingDetails && d.missingDetails.length) {
             el.textContent = "Your details are saved, but your account is not set up yet. Still missing: " + d.missingDetails.join(", ") + ". Please answer those on the Find a Home form so your account can be set up.";
           }
