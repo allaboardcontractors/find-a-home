@@ -66,7 +66,12 @@
   /* Finder form */
   var RENT_BUDGETS = ["Under $1,200/mo", "$1,200 to $1,500/mo", "$1,500 to $1,800/mo", "$1,800 to $2,200/mo", "$2,200 to $2,800/mo", "$2,800+/mo"];
   var BUY_BUDGETS = ["Under $200,000", "$200,000 to $300,000", "$300,000 to $400,000", "$400,000 to $500,000", "$500,000 to $650,000", "$650,000 to $750,000", "$750,000+"];
-  var AREAS = ["Rosenberg", "Rosharon / Lakes of Savannah", "Pearland", "Manvel", "Alvin", "Fresno", "Missouri City", "Sugar Land", "Houston South", "Houston Southwest", "Houston other area", "Richmond", "Angleton / Lake Jackson", "Open to suggestions"];
+  var AREA_GROUPS = [
+    { label: "Houston sides of town", items: ["Houston Central / Downtown", "Houston North", "Houston Northeast", "Houston East", "Houston Southeast", "Houston South", "Houston Southwest", "Houston West", "Houston Northwest", "Inner Loop", "Medical Center", "Galleria / Uptown", "The Heights", "Montrose / Midtown", "Third Ward", "Fifth Ward", "Acres Homes", "Alief", "Sharpstown", "Gulfton", "Clear Lake"] },
+    { label: "Surrounding cities", items: ["Pearland", "Rosharon / Lakes of Savannah", "Manvel", "Alvin", "Fresno", "Missouri City", "Sugar Land", "Stafford", "Richmond", "Rosenberg", "Katy", "Cypress", "Spring", "The Woodlands", "Tomball", "Humble", "Kingwood", "Atascocita", "Pasadena", "Deer Park", "La Porte", "Baytown", "League City", "Friendswood", "Webster", "Dickinson", "Texas City", "Galveston", "Conroe", "Montgomery", "Magnolia", "Porter / New Caney", "Crosby", "Huffman", "Channelview", "Angleton / Lake Jackson"] },
+    { label: "Not sure", items: ["Open to suggestions"] }
+  ];
+  var AREAS = AREA_GROUPS.reduce(function (all, group) { return all.concat(group.items); }, []);
   var MUSTS = ["Fenced yard", "Garage", "Single story", "Washer/dryer in home", "Updated kitchen", "Big backyard", "Near good schools", "Quiet street", "No HOA", "Owner financing OK", "Short commute to Houston"];
 
   var goal = "Rent";
@@ -74,6 +79,83 @@
   var baths = "2";
   var homeType = "House";
   var budgetSelect = $("fBudget");
+  var selectedAreas = [];
+  function areaValues() { return selectedAreas.slice(); }
+  function renderSelectedAreas() {
+    var box = $("selectedAreas");
+    if (!box) return;
+    box.innerHTML = "";
+    selectedAreas.forEach(function (area) {
+      var chip = document.createElement("span");
+      chip.className = "area-chip";
+      chip.appendChild(document.createTextNode(area));
+      var remove = document.createElement("button");
+      remove.type = "button";
+      remove.textContent = "\u00d7";
+      remove.setAttribute("aria-label", "Remove " + area);
+      remove.addEventListener("click", function () {
+        selectedAreas = selectedAreas.filter(function (item) { return item !== area; });
+        renderSelectedAreas();
+        updateBrief();
+      });
+      chip.appendChild(remove);
+      box.appendChild(chip);
+      var hidden = document.createElement("input");
+      hidden.type = "hidden";
+      hidden.name = "area";
+      hidden.value = area;
+      box.appendChild(hidden);
+    });
+  }
+  function addArea(area) {
+    var value = String(area || "").trim();
+    if (!value) return;
+    if (!selectedAreas.some(function (item) { return item.toLowerCase() === value.toLowerCase(); })) {
+      selectedAreas.push(value);
+    }
+    renderSelectedAreas();
+    updateBrief();
+  }
+  function buildAreaDropdown() {
+    var select = $("fAreaSelect");
+    if (!select) return;
+    AREA_GROUPS.forEach(function (group) {
+      var optgroup = document.createElement("optgroup");
+      optgroup.label = group.label;
+      group.items.forEach(function (label) {
+        var opt = document.createElement("option");
+        opt.value = label;
+        opt.textContent = label;
+        optgroup.appendChild(opt);
+      });
+      select.appendChild(optgroup);
+    });
+    var other = document.createElement("option");
+    other.value = "Other";
+    other.textContent = "Other";
+    select.appendChild(other);
+    select.addEventListener("change", function () {
+      if (select.value === "Other") {
+        $("otherAreaWrap").hidden = false;
+        $("fOtherArea").focus();
+        return;
+      }
+      if (select.value) addArea(select.value);
+      select.value = "";
+    });
+    function addOther() {
+      var input = $("fOtherArea");
+      if (!input.value.trim()) { input.focus(); return; }
+      addArea(input.value);
+      input.value = "";
+      $("otherAreaWrap").hidden = true;
+      select.value = "";
+    }
+    $("addOtherArea").addEventListener("click", addOther);
+    $("fOtherArea").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); addOther(); }
+    });
+  }
 
   function fillBudgets(list) {
     budgetSelect.innerHTML = "";
@@ -114,7 +196,7 @@
   }
   function fullName() { return ($("fFirstName").value.trim() + " " + $("fLastName").value.trim()).trim(); }
   function briefText() {
-    var areas = checkedValues("area");
+    var areas = areaValues();
     var musts = checkedValues("must");
     var lines = [];
     lines.push("Home search brief for " + (fullName() || "[name not added yet]"));
@@ -166,7 +248,7 @@
       && validContact(fullName(), $("fPhone").value, $("fEmail").value)
       && budgetSelect.value
       && $("fMove").value
-      && checkedValues("area").length > 0
+      && areaValues().length > 0
       && $("fPets").value
       && $("fCredit").value.trim()
       && $("fIncome").value.trim()
@@ -174,7 +256,7 @@
       && ($("fHistory").value !== "Have been evicted before" || $("fEvictionYear").value.trim());
   }
   function updateBrief() {
-    var areas = checkedValues("area");
+    var areas = areaValues();
     var musts = checkedValues("must");
     text($("briefGoal"), goal);
     text($("briefBudget"), budgetSelect.value || "Not added yet");
@@ -201,7 +283,7 @@
 
   if ($("finderForm")) {
   fillBudgets(RENT_BUDGETS);
-  buildChecks("areaChecks", AREAS, "area");
+  buildAreaDropdown();
   buildChecks("mustChecks", MUSTS, "must");
   pillGroup("goalPills", "data-goal", function (v) {
     goal = v;
@@ -269,7 +351,7 @@
       bedrooms: beds,
       baths: baths,
       homeType: homeType,
-      areas: checkedValues("area"),
+      areas: areaValues(),
       moveDate: $("fMove").value,
       pets: petsText,
       credit: $("fCredit").value.trim(),
@@ -282,6 +364,9 @@
       houseSqft: houseSqftVal()
     };
     var fd = new FormData(finderForm);
+    fd.delete("areaSelect");
+    fd.delete("otherArea");
+    fd.set("area", areaValues().join(", "));
     fd.set("brief", briefText());
     fd.set("smsConsent", $("fSmsConsent") && $("fSmsConsent").checked ? "yes" : "no");
     if ($("fSmsConsent") && $("fSmsConsent").checked) fd.set("smsConsentWording", SMS_CONSENT_WORDING);

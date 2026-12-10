@@ -158,3 +158,12 @@ a.badge { text-decoration: none; cursor: pointer; background: var(--gold); }
 .sms-consent input { width: auto; margin-top: 7px; flex: 0 0 auto; }
 .legal-copy { max-width: 860px; }
 .legal-copy h2 { margin-top: 34px; }
+
+.selected-areas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.selected-areas:empty { margin-top: 0; }
+.area-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px 6px 12px; border: 1px solid var(--gold-deep); border-radius: 999px; background: var(--surface); color: var(--ink); }
+.area-chip button { border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 1.1rem; line-height: 1; cursor: pointer; padding: 2px 4px; }
+.other-area-row { display: flex; gap: 8px; align-items: stretch; }
+.other-area-row input { flex: 1; }
+.other-area-row .button { white-space: nowrap; }
+@media (max-width: 560px) { .other-area-row { flex-direction: column; } }

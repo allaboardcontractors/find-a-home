@@ -145,10 +145,21 @@
             <input id="fHouseSqft" name="houseSqft" type="text" inputmode="numeric" placeholder="Example: 2000">
             <p class="hint">Only if you want a minimum house size.</p>
           </div>
-          <fieldset class="field">
-            <legend>Areas</legend>
-            <div class="checks" id="areaChecks"></div>
-          </fieldset>
+          <div class="field">
+            <label for="fAreaSelect">Where do you want to stay?</label>
+            <select id="fAreaSelect" name="areaSelect">
+              <option value="">Choose an area</option>
+            </select>
+            <p class="hint">Pick an area, then pick another if you want more than one.</p>
+            <div class="selected-areas" id="selectedAreas" aria-live="polite"></div>
+            <div id="otherAreaWrap" hidden>
+              <label for="fOtherArea">Add your area</label>
+              <div class="other-area-row">
+                <input id="fOtherArea" name="otherArea" type="text" placeholder="Type the city, side of town, or neighborhood">
+                <button class="button button-light" id="addOtherArea" type="button">Add area</button>
+              </div>
+            </div>
+          </div>
           <div class="field">
             <label for="fPets">Pets</label>
             <select id="fPets" name="pets" required>
