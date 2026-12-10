@@ -2,11 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://shantekelleyrealty.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://shantekelleyrealty.com/find.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://shantekelleyrealty.com/apply.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://shantekelleyrealty.com/gallery.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shantekelleyrealty.com/service-areas.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://shantekelleyrealty.com/owner-financing.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shantekelleyrealty.com/market.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://shantekelleyrealty.com/book.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://shantekelleyrealty.com/getintouch</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shantekelleyrealty.com/book.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shantekelleyrealty.com/gallery.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://shantekelleyrealty.com/getintouch</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://shantekelleyrealty.com/privacy-policy.html</loc><lastmod>2026-12-02</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://shantekelleyrealty.com/terms-and-conditions.html</loc><lastmod>2026-12-02</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>
