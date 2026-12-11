@@ -761,59 +761,93 @@
   }
   var BOOKING_ERROR_DEFAULT = "Please pick a day and a time, and add your name, phone number, and a valid email.";
   var BOOKING_BUSY_ERROR = "That time just became unavailable. Please pick another time.";
+  /* One request id per booking attempt. A retry of the same details
+     reuses it so the portal stores the request only once. Changing
+     any detail starts a new attempt with a new id. */
+  var pendingBookingRequestId = null;
+  var pendingBookingKey = null;
+  function bookingRequestId(key) {
+    if (pendingBookingRequestId && pendingBookingKey === key) return pendingBookingRequestId;
+    pendingBookingKey = key;
+    if (window.crypto && crypto.randomUUID) {
+      pendingBookingRequestId = crypto.randomUUID();
+    } else {
+      pendingBookingRequestId = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+        var r = Math.random() * 16 | 0;
+        var v = c === "x" ? r : (r & 0x3 | 0x8);
+        return v.toString(16);
+      });
+    }
+    return pendingBookingRequestId;
+  }
   function sendBooking() {
     var dayText = pickedDay.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
-    text($("bookingSummaryText"), service + " on " + dayText + " at " + pickedTime + " Central, for " + $("bName").value.trim() + ". Shante will confirm by phone or email.");
+    var name = $("bName").value.trim();
+    var email = $("bEmail").value.trim();
+    var phone = $("bPhone").value.trim();
+    var note = $("bNote").value.trim();
+    var pad = function (n) { return ("0" + n).slice(-2); };
+    var requestedDate = pickedDay.getFullYear() + "-" + pad(pickedDay.getMonth() + 1) + "-" + pad(pickedDay.getDate());
+    var minutes = TIME_MINUTES[pickedTime];
+    var requestedTime = pad(Math.floor(minutes / 60)) + ":" + pad(minutes % 60);
     var body = encodeURIComponent(bookingText());
-    var subject = encodeURIComponent("Booking request, " + service + ", " + $("bName").value.trim());
+    var subject = encodeURIComponent("Booking request, " + service + ", " + name);
     $("emailBooking").href = "mailto:" + EMAIL + "?subject=" + subject + "&body=" + body;
-    $("bookingSummary").hidden = false;
-    $("bookingSummary").scrollIntoView({ behavior: "smooth", block: "nearest" });
-    var bfd = new FormData($("bookingForm"));
-    bfd.set("service", service);
-    bfd.set("day", dayText);
-    bfd.set("time", pickedTime + " Central");
-    fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(bfd).toString() }).catch(function () {});
-    /* Also send the request to Shante by email through FormSubmit, so a watch
-       can put it on her calendar. The client still gets the mailto link above. */
-    var sfd = new FormData($("bookingForm"));
-    sfd.set("service", service);
-    sfd.set("day", dayText);
-    sfd.set("time", pickedTime + " Central");
-    sfd.set("_subject", "Booking request, " + service + ", " + $("bName").value.trim());
-    fetch("https://formsubmit.co/ajax/shantekelley75@gmail.com", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(Object.fromEntries(sfd)) }).catch(function () {});
-    /* The Message Shante box is the same private chat used in the client
-       account. It only writes the message. It never reads a thread back
-       on this public page. The booking email above still carries the
-       note field, so the calendar watch keeps working as before. */
-    var chatMessage = $("bNote").value.trim();
     var chatStatus = $("bookingChatStatus");
-    if (chatMessage) {
-      if (chatStatus) { chatStatus.textContent = "Sending your message to Shante."; chatStatus.hidden = false; }
-      var botField = document.querySelector("#bookingForm [name='bot-field']");
-      fetch("https://portal.shantekelleyrealty.com/api/booking-message", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: $("bName").value.trim(),
-          email: $("bEmail").value.trim(),
-          phone: $("bPhone").value.trim(),
-          service: service,
-          day: dayText,
-          time: pickedTime + " Central",
-          message: chatMessage,
-          botField: botField ? botField.value : ""
-        })
-      }).then(function (r) {
-        if (!r.ok) throw new Error("chat message failed");
-        if (chatStatus) chatStatus.textContent = "Message sent to Shante.";
-      }).catch(function () {
-        if (chatStatus) chatStatus.textContent = "Your chat message did not go through. Please email or text Shante your message.";
+    if (chatStatus) { chatStatus.textContent = "Sending your booking request to Shante."; chatStatus.hidden = false; }
+    $("bookingSummary").hidden = true;
+    var botField = document.querySelector("#bookingForm [name='bot-field']");
+    var key = JSON.stringify([name, email, phone, service, requestedDate, requestedTime, note]);
+    /* The portal is the record of truth. Success shows only after the
+       portal confirms it stored the request. The note rides along as
+       the private chat message when one was written. */
+    return fetch("https://portal.shantekelleyrealty.com/api/booking-message", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        phone: phone,
+        service: service,
+        day: dayText,
+        time: pickedTime + " Central",
+        requestedDate: requestedDate,
+        requestedTime: requestedTime,
+        message: note,
+        requestId: bookingRequestId(key),
+        botField: botField ? botField.value : ""
+      })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (data) {
+        if (!r.ok || !data.ok) throw new Error("booking request failed");
       });
-    } else if (chatStatus) {
-      chatStatus.hidden = true;
-      chatStatus.textContent = "";
-    }
+    }).then(function () {
+      /* Secondary copies only, sent after the portal stored the
+         request. The email copy keeps the same fields and subject
+         as before. Neither copy decides success. */
+      var bfd = new FormData($("bookingForm"));
+      bfd.set("service", service);
+      bfd.set("day", dayText);
+      bfd.set("time", pickedTime + " Central");
+      fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(bfd).toString() }).catch(function () {});
+      var sfd = new FormData($("bookingForm"));
+      sfd.set("service", service);
+      sfd.set("day", dayText);
+      sfd.set("time", pickedTime + " Central");
+      sfd.set("_subject", "Booking request, " + service + ", " + name);
+      fetch("https://formsubmit.co/ajax/shantekelley75@gmail.com", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(Object.fromEntries(sfd)) }).catch(function () {});
+      text($("bookingSummaryText"), service + " on " + dayText + " at " + pickedTime + " Central, for " + name + ". Shante will confirm by phone or email.");
+      $("bookingSummary").hidden = false;
+      $("bookingSummary").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      if (chatStatus) chatStatus.textContent = note ? "Booking request and message sent to Shante." : "Booking request sent to Shante.";
+    }).catch(function () {
+      text($("bookingError"), "Your booking request did not go through online. Please use the email link below or text Shante.");
+      $("bookingError").hidden = false;
+      text($("bookingSummaryText"), "Please email the request to Shante so she can confirm your time.");
+      $("bookingSummary").hidden = false;
+      $("bookingSummary").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      if (chatStatus) { chatStatus.hidden = true; chatStatus.textContent = ""; }
+    });
   }
   on($("requestBooking"), "click", function () {
     buildBookable();
@@ -835,8 +869,7 @@
         return;
       }
       $("bookingError").hidden = true;
-      sendBooking();
-      finish();
+      sendBooking().then(finish, finish);
     });
   });
 
