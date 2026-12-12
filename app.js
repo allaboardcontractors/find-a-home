@@ -75,6 +75,11 @@
   var MUSTS = ["Fenced yard", "Garage", "Single story", "Washer/dryer in home", "Updated kitchen", "Big backyard", "Near good schools", "Quiet street", "No HOA", "Owner financing OK", "Short commute to Houston"];
 
   var goal = "Rent";
+  var loanType = "Not sure";
+  var firstTimeBuyer = "";
+  var mustSellFirst = "No";
+  var preapprovalStatus = "";
+  function isBuyGoal() { return goal !== "Rent"; }
   var beds = "3";
   var baths = "2";
   var homeType = "House";
@@ -201,7 +206,15 @@
     var lines = [];
     lines.push("Home search brief for " + (fullName() || "[name not added yet]"));
     lines.push("Looking to: " + goal);
-    lines.push("Budget: " + (budgetSelect.value || "Not added yet"));
+    lines.push((isBuyGoal() ? "Purchase budget (total price): " : "Budget: ") + (budgetSelect.value || "Not added yet"));
+    if (isBuyGoal()) {
+      lines.push("Preapproval: " + (preapprovalStatus || "Not added yet") + (($("fPreapprovalAmount") && $("fPreapprovalAmount").value.trim()) ? ", amount " + $("fPreapprovalAmount").value.trim() : ""));
+      lines.push("Down payment saved: " + (($("fDownPayment") && $("fDownPayment").value.trim()) || "Not added yet"));
+      lines.push("Loan type: " + loanType);
+      lines.push("First time buyer: " + (firstTimeBuyer || "Not added yet"));
+      lines.push("Timeline to buy: " + (($("fBuyTimeline") && $("fBuyTimeline").value) || "Not added yet"));
+      lines.push("Must sell current home first: " + mustSellFirst);
+    }
     lines.push("Bedrooms: " + beds + "  Bathrooms: " + baths);
     lines.push("Home type: " + homeType);
     var land = landAcresVal();
@@ -209,12 +222,14 @@
     var sqft = houseSqftVal();
     if (sqft) lines.push("House: at least " + commaNum(sqft) + " sq ft");
     lines.push("Areas: " + (areas.length ? areas.join(", ") : "Not chosen yet"));
-    lines.push("Move date: " + ($("fMove").value || "Not chosen yet"));
+    lines.push((isBuyGoal() ? "Target move date: " : "Move date: ") + ($("fMove").value || "Not chosen yet"));
     lines.push("Pets: " + $("fPets").value + ($("fPetDetails").value.trim() ? " (" + $("fPetDetails").value.trim() + ")" : ""));
     lines.push("Credit score: " + ($("fCredit").value.trim() || "Not added yet"));
     lines.push("Monthly income: " + ($("fIncome").value.trim() || "Not added yet"));
-    lines.push("Rental history: " + ($("fHistory").value || "Not added yet") + evictionYearSuffix());
-    lines.push("Section 8 voucher: " + section8Text());
+    if (!isBuyGoal()) {
+      lines.push("Rental history: " + ($("fHistory").value || "Not added yet") + evictionYearSuffix());
+      lines.push("Section 8 voucher: " + section8Text());
+    }
     lines.push("Must haves: " + (musts.length ? musts.join(", ") : "None chosen yet"));
     if ($("fNotes").value.trim()) lines.push("Notes: " + $("fNotes").value.trim());
     lines.push("Phone: " + ($("fPhone").value.trim() || "[phone not added yet]"));
@@ -243,17 +258,40 @@
     return d.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   }
   function validFinder() {
-    return $("fFirstName").value.trim().length > 1
+    var base = $("fFirstName").value.trim().length > 1
       && $("fLastName").value.trim().length > 1
       && validContact(fullName(), $("fPhone").value, $("fEmail").value)
-      && budgetSelect.value
-      && $("fMove").value
       && areaValues().length > 0
       && $("fPets").value
       && $("fCredit").value.trim()
-      && $("fIncome").value.trim()
+      && $("fIncome").value.trim();
+    if (!base) return false;
+    if (isBuyGoal()) {
+      return !!((budgetSelect.value || ($("fPreapprovalAmount") && $("fPreapprovalAmount").value.trim()))
+        && preapprovalStatus
+        && $("fBuyTimeline") && $("fBuyTimeline").value);
+    }
+    return !!(budgetSelect.value
+      && $("fMove").value
       && $("fHistory").value
-      && ($("fHistory").value !== "Have been evicted before" || $("fEvictionYear").value.trim());
+      && ($("fHistory").value !== "Have been evicted before" || $("fEvictionYear").value.trim()));
+  }
+  function applyGoalBranch() {
+    var buy = isBuyGoal();
+    if ($("buyerSection")) $("buyerSection").hidden = !buy;
+    if ($("renterHistoryWrap")) $("renterHistoryWrap").hidden = buy;
+    if ($("renterSection8Wrap")) $("renterSection8Wrap").hidden = buy;
+    if (buy) {
+      if ($("fEvictionYearWrap")) $("fEvictionYearWrap").hidden = true;
+      if ($("fSection8DetailsWrap")) $("fSection8DetailsWrap").hidden = true;
+    }
+    text($("fBudgetLabel"), buy ? "Purchase budget (total price)" : "Monthly rent budget");
+    text($("fMoveLabel"), buy ? "Target move date" : "Move date");
+    text($("fIncomeHint"), buy ? "This helps Shante and her underwriter match you with homes you can qualify for." : "Landlords usually look for income about 3 times the rent.");
+    text($("briefBudgetLabel"), buy ? "Purchase budget" : "Budget");
+    text($("briefMoveLabel"), buy ? "Target move date" : "Move date");
+    ["briefHistoryLabel","briefHistory","briefSection8Label","briefSection8"].forEach(function (id) { if ($(id)) $(id).hidden = buy; });
+    ["briefPreapprovalLabel","briefPreapproval","briefDownLabel","briefDown","briefLoanLabel","briefLoan","briefFirstTimeLabel","briefFirstTime","briefTimelineLabel","briefTimeline","briefMustSellLabel","briefMustSell"].forEach(function (id) { if ($(id)) $(id).hidden = !buy; });
   }
   function updateBrief() {
     var areas = areaValues();
@@ -272,9 +310,15 @@
     text($("briefHistory"), ($("fHistory").value || "Not added yet") + evictionYearSuffix());
     text($("briefSection8"), section8Text());
     var section8Wrap = $("fSection8DetailsWrap");
-    if (section8Wrap) section8Wrap.hidden = !/^(Yes|I applied)/.test($("fSection8Voucher").value);
+    if (section8Wrap) section8Wrap.hidden = isBuyGoal() || !/^(Yes|I applied)/.test($("fSection8Voucher").value);
     var evWrap = $("fEvictionYearWrap");
-    if (evWrap) evWrap.hidden = $("fHistory").value !== "Have been evicted before";
+    if (evWrap) evWrap.hidden = isBuyGoal() || $("fHistory").value !== "Have been evicted before";
+    text($("briefPreapproval"), (preapprovalStatus || "Not added yet") + (($("fPreapprovalAmount") && $("fPreapprovalAmount").value.trim()) ? ", " + $("fPreapprovalAmount").value.trim() : ""));
+    text($("briefDown"), ($("fDownPayment") && $("fDownPayment").value.trim()) || "Not added yet");
+    text($("briefLoan"), loanType);
+    text($("briefFirstTime"), firstTimeBuyer || "Not added yet");
+    text($("briefTimeline"), ($("fBuyTimeline") && $("fBuyTimeline").value) || "Not added yet");
+    text($("briefMustSell"), mustSellFirst);
     text($("briefMust"), musts.length ? musts.join(", ") : "None chosen yet");
     var notes = $("fNotes").value.trim();
     $("briefNotes").hidden = !notes;
@@ -288,15 +332,28 @@
   pillGroup("goalPills", "data-goal", function (v) {
     goal = v;
     fillBudgets(v === "Rent" ? RENT_BUDGETS : BUY_BUDGETS);
+    if (v === "Buy with owner financing") {
+      loanType = "Owner financing";
+      Array.prototype.forEach.call(document.querySelectorAll("#loanTypePills button"), function (b) {
+        var on2 = b.getAttribute("data-value") === "Owner financing";
+        b.classList.toggle("active", on2); b.setAttribute("aria-pressed", on2 ? "true" : "false");
+      });
+    }
+    applyGoalBranch();
     updateBrief();
   });
+  pillGroup("preapprovalPills", "data-value", function (v) { preapprovalStatus = v; updateBrief(); });
+  pillGroup("loanTypePills", "data-value", function (v) { loanType = v; updateBrief(); });
+  pillGroup("firstTimePills", "data-value", function (v) { firstTimeBuyer = v; updateBrief(); });
+  pillGroup("mustSellPills", "data-value", function (v) { mustSellFirst = v; updateBrief(); });
   pillGroup("bedPills", "data-value", function (v) { beds = v; updateBrief(); });
   pillGroup("bathPills", "data-value", function (v) { baths = v; updateBrief(); });
   pillGroup("homeTypePills", "data-value", function (v) { homeType = v; updateBrief(); });
-  ["fFirstName", "fLastName", "fPhone", "fEmail", "fMove", "fPetDetails", "fCredit", "fIncome", "fSection8Details", "fNotes", "fEvictionYear", "fLandAcres", "fHouseSqft"].forEach(function (id) { on($(id), "input", updateBrief); });
+  ["fFirstName", "fLastName", "fPhone", "fEmail", "fMove", "fPetDetails", "fCredit", "fIncome", "fSection8Details", "fNotes", "fEvictionYear", "fLandAcres", "fHouseSqft", "fPreapprovalAmount", "fDownPayment"].forEach(function (id) { on($(id), "input", updateBrief); });
   on(budgetSelect, "change", updateBrief);
   on($("fPets"), "change", updateBrief);
   document.addEventListener("change", updateBrief);
+  applyGoalBranch();
   on($("copyBrief"), "click", function () {
     if (!validFinder()) {
       $("finderError").hidden = false;
@@ -356,8 +413,15 @@
       pets: petsText,
       credit: $("fCredit").value.trim(),
       income: $("fIncome").value.trim(),
-      rentalHistory: $("fHistory").value + evictionYearSuffix(),
-      section8Voucher: section8Text(),
+      rentalHistory: isBuyGoal() ? "" : $("fHistory").value + evictionYearSuffix(),
+      section8Voucher: isBuyGoal() ? "" : section8Text(),
+      preapprovalStatus: isBuyGoal() ? preapprovalStatus : "",
+      preapprovalAmount: isBuyGoal() && $("fPreapprovalAmount") ? $("fPreapprovalAmount").value.trim() : "",
+      downPayment: isBuyGoal() && $("fDownPayment") ? $("fDownPayment").value.trim() : "",
+      loanType: isBuyGoal() ? loanType : "",
+      firstTimeBuyer: isBuyGoal() ? firstTimeBuyer : "",
+      buyTimeline: isBuyGoal() && $("fBuyTimeline") ? $("fBuyTimeline").value : "",
+      mustSellFirst: isBuyGoal() ? mustSellFirst : "",
       mustHaves: checkedValues("must"),
       notes: $("fNotes").value.trim(),
       landAcres: landAcresVal(),
@@ -367,6 +431,18 @@
     fd.delete("areaSelect");
     fd.delete("otherArea");
     fd.set("area", areaValues().join(", "));
+    fd.set("goal", goal);
+    fd.set("preapprovalStatus", isBuyGoal() ? preapprovalStatus : "");
+    fd.set("loanType", isBuyGoal() ? loanType : "");
+    fd.set("firstTimeBuyer", isBuyGoal() ? firstTimeBuyer : "");
+    fd.set("mustSellFirst", isBuyGoal() ? mustSellFirst : "");
+    if (isBuyGoal()) {
+      fd.set("rentalHistory", ""); fd.set("evictionYear", "");
+      fd.set("section8Voucher", ""); fd.set("section8Details", "");
+    } else {
+      fd.set("preapprovalStatus", ""); fd.set("preapprovalAmount", "");
+      fd.set("downPayment", ""); fd.set("buyTimeline", "");
+    }
     fd.set("brief", briefText());
     fd.set("smsConsent", $("fSmsConsent") && $("fSmsConsent").checked ? "yes" : "no");
     if ($("fSmsConsent") && $("fSmsConsent").checked) fd.set("smsConsentWording", SMS_CONSENT_WORDING);
@@ -388,7 +464,7 @@
         var missing = (intake.missingDetails || []).join(", ");
         panelText.textContent = missing
           ? "Check your email and verify it with the link or code we sent. Your account is not set up yet. Still missing: " + missing + ". Please answer those and send the form again so your account can be set up."
-          : "Check your email and verify it with the link or code we sent. Your account is set up as soon as your email is verified, and your welcome email will have your client code so you can sign in and see your homes.";
+          : "Check your email and verify it with the link or code we sent. Verification is needed before booking a tour, and your welcome email will have your client code so you can sign in and see your homes.";
       } else if (panelText && intake && intake.accountActive === false) {
         var missing2 = (intake.missingDetails || []).join(", ");
         panelText.textContent = "Your details are saved, but your account is not set up yet. Still missing: " + missing2 + ". Please answer those and send the form again so your account can be set up.";
@@ -411,7 +487,7 @@
         if (res.ok && res.data.accountActive) {
           fd.set("_autoresponse", "Thank you. Your home search was sent to Shante Kelley. Your client account is set up. Watch for a welcome email with your client code so you can sign in and see your homes. If you do not hear from her within one business day, call or text 832 272 0861.");
         } else if (res.ok && res.data.verificationRequired) {
-          fd.set("_autoresponse", "Thank you. Your home search was sent to Shante Kelley. Check your email and verify it with the link or code in the verification email. Your account is set up as soon as your email is verified. If you do not hear from her within one business day, call or text 832 272 0861.");
+          fd.set("_autoresponse", "Thank you. Your home search was sent to Shante Kelley. Check your email and verify it with the link or code in the verification email. Verification is needed before booking a tour. If you do not hear from her within one business day, call or text 832 272 0861.");
         } else if (res.ok && res.data.missingDetails && res.data.missingDetails.length) {
           fd.set("_autoresponse", "Thank you. Your details were sent to Shante Kelley, but your account is not set up yet. Still missing: " + res.data.missingDetails.join(", ") + ". Please answer those on the Find a Home form so your account can be set up.");
         }
