@@ -687,12 +687,14 @@
   /* Booking */
   var TIMES = ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:30 PM"];
   var TIME_MINUTES = {"9:00 AM": 540, "10:00 AM": 600, "11:00 AM": 660, "12:00 PM": 720, "1:00 PM": 780, "2:00 PM": 840, "3:00 PM": 900, "4:00 PM": 960, "5:30 PM": 1050};
-  /* Hours by day. Weekdays offer 11 AM, 12 PM, 4 PM and 5:30 PM.
-     During the Christmas break, Dec 19 2026 through Jan 4 2027,
-     weekdays offer 10 AM through 4 PM and 5:30 PM. Sundays offer
+  /* Hours by day. Weekdays offer 5:30 PM only while Shante works.
+     Time off Fri Dec 18 2026 from 3 PM offers 3, 4 and 5:30 PM.
+     Dec 19 2026 through Jan 5 2027 inclusive weekdays offer
+     10 AM through 4 PM and 5:30 PM. Sundays offer
      2, 3 and 4 PM only, so tours end by 5 PM. Saturdays offer
      9, 10 and 11 AM and 1, 2, 3, 4 and 5:30 PM. */
   var WEEKDAY_TIMES = ["5:30 PM"];
+  var DEC18_OFF_TIMES = ["3:00 PM", "4:00 PM", "5:30 PM"];
   var CHRISTMAS_TIMES = ["10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:30 PM"];
   var SUNDAY_TIMES = ["2:00 PM", "3:00 PM", "4:00 PM"];
   var SATURDAY_TIMES = ["9:00 AM", "10:00 AM", "11:00 AM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:30 PM"];
@@ -702,8 +704,9 @@
     if (day === 0) return SUNDAY_TIMES;
     if (day === 6) return SATURDAY_TIMES;
     var date = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    if (date.getTime() === new Date(2026, 11, 18).getTime()) return DEC18_OFF_TIMES;
     var christmasStart = new Date(2026, 11, 19);
-    var christmasEnd = new Date(2027, 0, 4);
+    var christmasEnd = new Date(2027, 0, 5);
     if (date >= christmasStart && date <= christmasEnd) return CHRISTMAS_TIMES;
     return WEEKDAY_TIMES;
   }
