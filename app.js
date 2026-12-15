@@ -692,7 +692,7 @@
      weekdays offer 10 AM through 4 PM and 5:30 PM. Sundays offer
      2, 3 and 4 PM only, so tours end by 5 PM. Saturdays offer
      9, 10 and 11 AM and 1, 2, 3, 4 and 5:30 PM. */
-  var WEEKDAY_TIMES = ["11:00 AM", "12:00 PM", "4:00 PM", "5:30 PM"];
+  var WEEKDAY_TIMES = ["5:30 PM"];
   var CHRISTMAS_TIMES = ["10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:30 PM"];
   var SUNDAY_TIMES = ["2:00 PM", "3:00 PM", "4:00 PM"];
   var SATURDAY_TIMES = ["9:00 AM", "10:00 AM", "11:00 AM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:30 PM"];
