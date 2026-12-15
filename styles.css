@@ -169,12 +169,17 @@ a.badge { text-decoration: none; cursor: pointer; background: var(--gold); }
 @media (max-width: 560px) { .other-area-row { flex-direction: column; } }
 
 .faq-section { background: #111; color: #fff; border-top: 3px solid var(--gold); border-bottom: 3px solid var(--gold); }
-.faq-section h2 { color: var(--gold); }
+.faq-section h2 { color: var(--gold); margin: 0; }
 .faq-section a { color: var(--gold); font-weight: 700; }
+.faq-section-toggle { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.faq-section-toggle .faq-icon { flex: 0 0 auto; font-family: Arial, sans-serif; font-size: 2rem; font-weight: 400; line-height: 1; }
+.faq-section-toggle:focus-visible, .faq-question:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+#questions-panel { margin-top: 22px; }
+#questions-panel[hidden], .faq-answer[hidden] { display: none; }
 .faq-list { display: grid; gap: 12px; margin-top: 24px; }
-.faq-list details { background: #fff8e6; color: #111; border: 1px solid var(--gold); border-radius: 12px; padding: 0 18px; }
-.faq-list summary { cursor: pointer; font-weight: 700; padding: 16px 28px 16px 0; position: relative; }
-.faq-list summary::after { content: "+"; position: absolute; right: 2px; top: 12px; font-size: 1.5rem; color: var(--gold-deep); }
-.faq-list details[open] summary::after { content: "−"; }
-.faq-list details p { margin: 0 0 18px; line-height: 1.6; }
-@media (max-width: 640px) { .faq-list details { padding: 0 14px; } .faq-list summary { padding: 15px 26px 15px 0; } }
+.faq-item { background: #fff8e6; color: #111; border: 1px solid var(--gold); border-radius: 12px; padding: 0 18px; }
+.faq-item h3 { margin: 0; font-size: 1rem; }
+.faq-question { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 16px 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.faq-question .faq-icon { flex: 0 0 auto; color: var(--gold-deep); font-family: Arial, sans-serif; font-size: 1.5rem; font-weight: 400; line-height: 1; }
+.faq-answer p { margin: 0 0 18px; line-height: 1.6; }
+@media (max-width: 640px) { .faq-item { padding: 0 14px; } .faq-question { padding: 15px 0; } }
