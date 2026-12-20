@@ -72,7 +72,10 @@
     { label: "Not sure", items: ["Open to suggestions"] }
   ];
   var AREAS = AREA_GROUPS.reduce(function (all, group) { return all.concat(group.items); }, []);
-  var MUSTS = ["Fenced yard", "Garage", "Single story", "Washer/dryer in home", "Updated kitchen", "Big backyard", "Near good schools", "Quiet street", "No HOA", "Owner financing OK", "Short commute to Houston"];
+  /* HOA rule Dec 16, 2026: No HOA is a buyer must have only, never a renter option. */
+  var MUSTS_RENT = ["Fenced yard", "Garage", "Single story", "Washer/dryer in home", "Updated kitchen", "Big backyard", "Near good schools", "Quiet street", "Owner financing OK", "Short commute to Houston"];
+  var MUSTS_BUY = ["Fenced yard", "Garage", "Single story", "Washer/dryer in home", "Updated kitchen", "Big backyard", "Near good schools", "Quiet street", "No HOA", "Owner financing OK", "Short commute to Houston"];
+  var MUSTS = MUSTS_RENT;
 
   var goal = "Rent";
   var loanType = "Not sure";
@@ -82,7 +85,8 @@
   function isBuyGoal() { return goal !== "Rent"; }
   var beds = "3";
   var baths = "2";
-  var homeType = "House";
+  var homeTypes = [];
+  function homeTypeText() { return homeTypes.join(", "); }
   var budgetSelect = $("fBudget");
   var selectedAreas = [];
   function areaValues() { return selectedAreas.slice(); }
@@ -176,10 +180,14 @@
   }
   function buildChecks(containerId, items, name) {
     var box = $(containerId);
+    if (!box) return;
+    var wasChecked = checkedValues(name);
+    box.innerHTML = "";
     items.forEach(function (label) {
       var lab = document.createElement("label");
       var cb = document.createElement("input");
       cb.type = "checkbox"; cb.name = name; cb.value = label;
+      if (wasChecked.indexOf(label) !== -1) cb.checked = true;
       lab.appendChild(cb);
       lab.appendChild(document.createTextNode(" " + label));
       box.appendChild(lab);
@@ -216,7 +224,7 @@
       lines.push("Must sell current home first: " + mustSellFirst);
     }
     lines.push("Bedrooms: " + beds + "  Bathrooms: " + baths);
-    lines.push("Home type: " + homeType);
+    lines.push("Home type: " + (homeTypeText() || "Not chosen yet"));
     var land = landAcresVal();
     if (land) lines.push("Land: at least " + land + " acres");
     var sqft = houseSqftVal();
@@ -261,6 +269,7 @@
     var base = $("fFirstName").value.trim().length > 1
       && $("fLastName").value.trim().length > 1
       && validContact(fullName(), $("fPhone").value, $("fEmail").value)
+      && homeTypes.length > 0
       && areaValues().length > 0
       && $("fPets").value
       && $("fCredit").value.trim()
@@ -299,7 +308,7 @@
     text($("briefGoal"), goal);
     text($("briefBudget"), budgetSelect.value || "Not added yet");
     text($("briefBeds"), beds + " bed, " + baths + " bath");
-    text($("briefHomeType"), homeType);
+    text($("briefHomeType"), homeTypeText() || "Not chosen yet");
     text($("briefLand"), landAcresVal() ? "At least " + landAcresVal() + " acres" : "Not added yet");
     text($("briefHouse"), houseSqftVal() ? "At least " + commaNum(houseSqftVal()) + " sq ft" : "Not added yet");
     text($("briefAreas"), areas.length ? areas.join(", ") : "Not chosen yet");
@@ -328,10 +337,11 @@
   if ($("finderForm")) {
   fillBudgets(RENT_BUDGETS);
   buildAreaDropdown();
-  buildChecks("mustChecks", MUSTS, "must");
+  buildChecks("mustChecks", MUSTS_RENT, "must");
   pillGroup("goalPills", "data-goal", function (v) {
     goal = v;
     fillBudgets(v === "Rent" ? RENT_BUDGETS : BUY_BUDGETS);
+    buildChecks("mustChecks", v === "Rent" ? MUSTS_RENT : MUSTS_BUY, "must");
     if (v === "Buy with owner financing") {
       loanType = "Owner financing";
       Array.prototype.forEach.call(document.querySelectorAll("#loanTypePills button"), function (b) {
@@ -348,7 +358,20 @@
   pillGroup("mustSellPills", "data-value", function (v) { mustSellFirst = v; updateBrief(); });
   pillGroup("bedPills", "data-value", function (v) { beds = v; updateBrief(); });
   pillGroup("bathPills", "data-value", function (v) { baths = v; updateBrief(); });
-  pillGroup("homeTypePills", "data-value", function (v) { homeType = v; updateBrief(); });
+  (function () {
+    var box = $("homeTypePills");
+    if (!box) return;
+    box.addEventListener("click", function (e) {
+      var btn = e.target.closest("button");
+      if (!btn) return;
+      var value = btn.getAttribute("data-value");
+      var on = homeTypes.indexOf(value) === -1;
+      homeTypes = on ? homeTypes.concat([value]) : homeTypes.filter(function (item) { return item !== value; });
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      updateBrief();
+    });
+  })();
   ["fFirstName", "fLastName", "fPhone", "fEmail", "fMove", "fPetDetails", "fCredit", "fIncome", "fSection8Details", "fNotes", "fEvictionYear", "fLandAcres", "fHouseSqft", "fPreapprovalAmount", "fDownPayment"].forEach(function (id) { on($(id), "input", updateBrief); });
   on(budgetSelect, "change", updateBrief);
   on($("fPets"), "change", updateBrief);
@@ -407,7 +430,7 @@
       budget: budgetSelect.value,
       bedrooms: beds,
       baths: baths,
-      homeType: homeType,
+      homeType: homeTypeText(),
       areas: areaValues(),
       moveDate: $("fMove").value,
       pets: petsText,
@@ -432,6 +455,7 @@
     fd.delete("otherArea");
     fd.set("area", areaValues().join(", "));
     fd.set("goal", goal);
+    fd.set("homeType", homeTypeText());
     fd.set("preapprovalStatus", isBuyGoal() ? preapprovalStatus : "");
     fd.set("loanType", isBuyGoal() ? loanType : "");
     fd.set("firstTimeBuyer", isBuyGoal() ? firstTimeBuyer : "");
@@ -517,7 +541,7 @@
   }
   fillApplyBudgets(RENT_BUDGETS);
   buildChecks("applyAreaChecks", AREAS, "applyArea");
-  buildChecks("applyMustChecks", MUSTS, "applyMust");
+  buildChecks("applyMustChecks", MUSTS_RENT, "applyMust");
   function applyCheckedValues(name) {
     return Array.prototype.slice.call(document.querySelectorAll('input[name="' + name + '"]:checked')).map(function (c) { return c.value; });
   }
@@ -564,6 +588,7 @@
   pillGroup("applyGoalPills", "data-goal", function (v) {
     applyGoal = v;
     fillApplyBudgets(v === "Rent" ? RENT_BUDGETS : BUY_BUDGETS);
+    buildChecks("applyMustChecks", v === "Rent" ? MUSTS_RENT : MUSTS_BUY, "applyMust");
     updateApplyBrief();
   });
   pillGroup("applyBedPills", "data-value", function (v) { applyBeds = v; updateApplyBrief(); });
@@ -687,13 +712,13 @@
   /* Booking */
   var TIMES = ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"];
   var TIME_MINUTES = {"9:00 AM": 540, "10:00 AM": 600, "11:00 AM": 660, "12:00 PM": 720, "1:00 PM": 780, "2:00 PM": 840, "3:00 PM": 900, "4:00 PM": 960, "5:00 PM": 1020};
-  /* Hours by day. Weekdays offer 12, 4 and 5 PM.
-     Time off Fri Dec 18 2026 from 3 PM offers 3, 4 and 5 PM.
+  /* Hours by day. Weekdays offer lunch 12 PM (one booking), 4 PM and 5:00 PM.
+     Time off Fri Dec 18 2026 from 3 PM offers 3, 4 and 5:00 PM.
      Dec 19 2026 through Jan 5 2027 inclusive weekdays offer
-     10 AM through 4 PM and 5 PM. Sundays offer
+     10 AM through 4 PM and 5:00 PM. Sundays offer
      2, 3, 4 and 5 PM. Saturdays offer
-     9, 10 and 11 AM and 1, 2, 3, 4 and 5 PM. */
-  var WEEKDAY_TIMES = ["12:00 PM", "4:00 PM", "5:00 PM"];
+     9, 10 and 11 AM and 1, 2, 3, 4 and 5:00 PM. */
+  var WEEKDAY_TIMES = ["12:00 PM", "4:00 PM", "5:00 PM"]; // lunch (one per day), then 4 and 5
   var DEC18_OFF_TIMES = ["3:00 PM", "4:00 PM", "5:00 PM"];
   var CHRISTMAS_TIMES = ["10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"];
   var SUNDAY_TIMES = ["2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"];
