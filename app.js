@@ -744,8 +744,22 @@
      busy block is shown greyed out and cannot be picked. If the file cannot
      be fetched, every slot stays open so booking never breaks. */
   var busyBlocks = [];
+  /* Dec 20, 2026: the busy feed lives on the portal now, so the sync
+     no longer pushes to GitHub or asks Shante to approve a push every
+     30 minutes. The static busy-times.json stays only as a fallback
+     if the portal fetch fails. */
+  function fetchBusyDoc() {
+    return fetch("https://portal.shantekelleyrealty.com/api/busy-times?ts=" + Date.now())
+      .then(function (r) { if (!r.ok) throw new Error("busy fetch failed"); return r.json(); })
+      .catch(function () {
+        return fetch("busy-times.json").then(function (r) {
+          if (!r.ok) throw new Error("busy fetch failed");
+          return r.json();
+        });
+      });
+  }
   function loadBusy() {
-    fetch("busy-times.json").then(function (r) { return r.json(); }).then(function (doc) {
+    fetchBusyDoc().then(function (doc) {
       busyBlocks = (doc.busy || []).map(function (b) { return { start: new Date(b.start), end: new Date(b.end) }; });
       renderCalendar(); renderTimes();
     }).catch(function () { busyBlocks = []; });
@@ -757,10 +771,7 @@
      fetch falls back to the blocks already loaded. When no busy data can be
      read at all, the check passes so booking never breaks. */
   function refreshBusy() {
-    var fresh = fetch("busy-times.json").then(function (r) {
-      if (!r.ok) throw new Error("busy fetch failed");
-      return r.json();
-    }).then(function (doc) {
+    var fresh = fetchBusyDoc().then(function (doc) {
       if (doc && Array.isArray(doc.busy)) {
         busyBlocks = doc.busy.map(function (b) { return { start: new Date(b.start), end: new Date(b.end) }; });
       }
