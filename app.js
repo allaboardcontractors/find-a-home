@@ -378,12 +378,21 @@
   document.addEventListener("change", updateBrief);
   applyGoalBranch();
   on($("copyBrief"), "click", function () {
+    var btn = $("copyBrief"), note = $("copyNote");
     if (!validFinder()) {
       $("finderError").hidden = false;
+      note.textContent = "Please fill in every question first, then tap Copy my brief again.";
+      note.hidden = false;
+      $("finderError").scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     $("finderError").hidden = true;
-    var done = function () { $("copyNote").hidden = false; };
+    var done = function () {
+      note.textContent = "Copied. Paste it anywhere to send it.";
+      note.hidden = false;
+      btn.textContent = "Copied";
+      setTimeout(function () { btn.textContent = "Copy my brief"; }, 2500);
+    };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(briefText()).then(done, done);
     } else { done(); }
