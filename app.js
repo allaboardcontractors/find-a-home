@@ -710,30 +710,62 @@
   }
 
   /* Booking */
-  var TIMES = ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"];
-  var TIME_MINUTES = {"9:00 AM": 540, "10:00 AM": 600, "11:00 AM": 660, "12:00 PM": 720, "1:00 PM": 780, "2:00 PM": 840, "3:00 PM": 900, "4:00 PM": 960, "5:00 PM": 1020};
-  /* Hours by day. Weekdays offer lunch 12 PM (one booking), 4 PM and 5:00 PM.
-     Time off Fri Dec 18 2026 from 3 PM offers 3, 4 and 5:00 PM.
-     Dec 19 2026 through Jan 5 2027 inclusive weekdays offer
-     10 AM through 4 PM and 5:00 PM. Sundays offer
-     2, 3, 4 and 5 PM. Saturdays offer
-     9, 10 and 11 AM and 1, 2, 3, 4 and 5:00 PM. */
-  var WEEKDAY_TIMES = ["12:00 PM", "4:00 PM", "5:00 PM"]; // lunch (one per day), then 4 and 5
-  var DEC18_OFF_TIMES = ["3:00 PM", "4:00 PM", "5:00 PM"];
-  var CHRISTMAS_TIMES = ["10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"];
-  var SUNDAY_TIMES = ["2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"];
-  var SATURDAY_TIMES = ["9:00 AM", "10:00 AM", "11:00 AM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"];
+  /* Booking settings Shante controls in Agent Account (Dec 20, 2026).
+     The embedded copy is the seeded default, used only until the
+     portal settings load or if that fetch fails. Weekdays lunch
+     12 PM (one booking), 4 PM and 5:00 PM; Fri Dec 18 2026 from
+     3 PM; Dec 19 2026 through Jan 5 2027 weekdays 10 AM through
+     5 PM; Saturday 9, 10, 11 AM and 1 to 5 PM; Sunday 2 to 5 PM;
+     last booking 5:00 PM; closed Dec 12, 2026 and Aug 7, 2027. */
+  var bookingSettings = {
+    weekly: {"0":[840,900,960,1020],"1":[720,960,1020],"2":[720,960,1020],"3":[720,960,1020],"4":[720,960,1020],"5":[720,960,1020],"6":[540,600,660,780,840,900,960,1020]},
+    closedDates: ["2026-12-12","2027-08-07"],
+    specialRanges: [
+      {start:"2026-12-18",end:"2026-12-18",label:"Off work from 3 PM",times:[900,960,1020],weekdaysOnly:false},
+      {start:"2026-12-19",end:"2027-01-05",label:"Break",times:[600,660,720,780,840,900,960,1020],weekdaysOnly:true}
+    ],
+    lastBookingMinutes: 1020
+  };
+  function slotLabel(minutes) {
+    var h = Math.floor(minutes / 60), m = minutes % 60;
+    return (h % 12 || 12) + ":" + ("0" + m).slice(-2) + " " + (h >= 12 ? "PM" : "AM");
+  }
+  function labelMinutes(label) {
+    var m = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec(label || "");
+    if (!m) return NaN;
+    var h = Number(m[1]) % 12;
+    if (/pm/i.test(m[3])) h += 12;
+    return h * 60 + Number(m[2]);
+  }
+  function dateKey(d) {
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  }
+  function daySlotMinutes(d) {
+    if (!d) return [];
+    var key = dateKey(d);
+    if ((bookingSettings.closedDates || []).indexOf(key) !== -1) return [];
+    var times = null;
+    (bookingSettings.specialRanges || []).forEach(function (range) {
+      if (times) return;
+      if (key < range.start || key > range.end) return;
+      if (range.weekdaysOnly && (d.getDay() === 0 || d.getDay() === 6)) return;
+      times = range.times || [];
+    });
+    if (!times) times = (bookingSettings.weekly || {})[String(d.getDay())] || [];
+    return times.filter(function (minutes) { return minutes <= bookingSettings.lastBookingMinutes; });
+  }
   function daySlots(d) {
-    if (!d) return TIMES;
-    var day = d.getDay();
-    if (day === 0) return SUNDAY_TIMES;
-    if (day === 6) return SATURDAY_TIMES;
-    var date = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-    if (date.getTime() === new Date(2026, 11, 18).getTime()) return DEC18_OFF_TIMES;
-    var christmasStart = new Date(2026, 11, 19);
-    var christmasEnd = new Date(2027, 0, 5);
-    if (date >= christmasStart && date <= christmasEnd) return CHRISTMAS_TIMES;
-    return WEEKDAY_TIMES;
+    if (!d) return [540,600,660,720,780,840,900,960,1020].map(slotLabel);
+    return daySlotMinutes(d).map(slotLabel);
+  }
+  function loadBookingSettings() {
+    return fetch("https://portal.shantekelleyrealty.com/api/booking-settings?ts=" + Date.now())
+      .then(function (r) { if (!r.ok) throw new Error("settings fetch failed"); return r.json(); })
+      .then(function (doc) {
+        if (doc && doc.weekly && Array.isArray(doc.closedDates) && Array.isArray(doc.specialRanges)) bookingSettings = doc;
+        renderCalendar(); renderTimes();
+      })
+      .catch(function () { /* seeded defaults stay in place */ });
   }
   var service = "Home search call";
   var bookable = [];
@@ -781,13 +813,12 @@
     return Promise.race([fresh, timeout]);
   }
   function slotBusy(d, minutes) {
-    if (d.getDay() === 0 && minutes < 14 * 60) return true;
     var s = new Date(d); s.setHours(Math.floor(minutes / 60), minutes % 60, 0, 0);
     var e = new Date(s.getTime() + 60 * 60 * 1000);
     return busyBlocks.some(function (b) { return s < b.end && b.start < e; });
   }
   function hasFreeSlot(d) {
-    return daySlots(d).some(function (t) { return !slotBusy(d, TIME_MINUTES[t]); });
+    return daySlotMinutes(d).some(function (minutes) { return !slotBusy(d, minutes); });
   }
   function startOfDay(d) { var x = new Date(d); x.setHours(0, 0, 0, 0); return x; }
   function chicagoToday() {
@@ -849,7 +880,7 @@
       var btn = document.createElement("button");
       btn.type = "button"; btn.className = "pill";
       btn.textContent = t;
-      btn.disabled = !pickedDay || slotBusy(pickedDay, TIME_MINUTES[t]);
+      btn.disabled = !pickedDay || slotBusy(pickedDay, labelMinutes(t));
       if (pickedTime === t) btn.classList.add("active");
       btn.addEventListener("click", function () {
         pickedTime = t; renderTimes();
@@ -860,7 +891,7 @@
   pillGroup("servicePills", "data-service", function (v) { service = v; });
   on($("calPrev"), "click", function () { viewMonth--; if (viewMonth < 0) { viewMonth = 11; viewYear--; } renderCalendar(); });
   on($("calNext"), "click", function () { viewMonth++; if (viewMonth > 11) { viewMonth = 0; viewYear++; } renderCalendar(); });
-  if ($("bookingForm")) { buildBookable(); renderCalendar(); renderTimes(); loadBusy(); }
+  if ($("bookingForm")) { buildBookable(); renderCalendar(); renderTimes(); loadBusy(); loadBookingSettings(); }
 
   function bookingText() {
     var dayText = pickedDay ? pickedDay.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" }) : "";
@@ -903,7 +934,7 @@
     var note = $("bNote").value.trim();
     var pad = function (n) { return ("0" + n).slice(-2); };
     var requestedDate = pickedDay.getFullYear() + "-" + pad(pickedDay.getMonth() + 1) + "-" + pad(pickedDay.getDate());
-    var minutes = TIME_MINUTES[pickedTime];
+    var minutes = labelMinutes(pickedTime);
     var requestedTime = pad(Math.floor(minutes / 60)) + ":" + pad(minutes % 60);
     var body = encodeURIComponent(bookingText());
     var subject = encodeURIComponent("Booking request, " + service + ", " + name);
@@ -974,7 +1005,7 @@
     if (btn) { btn.disabled = true; btn.textContent = "Checking that time..."; }
     var finish = function () { if (btn) { btn.disabled = false; btn.textContent = "Request this booking"; } };
     refreshBusy().catch(function () { return busyBlocks; }).then(function () {
-      if (slotBusy(pickedDay, TIME_MINUTES[pickedTime])) {
+      if (slotBusy(pickedDay, labelMinutes(pickedTime))) {
         pickedTime = null;
         text($("bookingError"), BOOKING_BUSY_ERROR);
         $("bookingError").hidden = false;
