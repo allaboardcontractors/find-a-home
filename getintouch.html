@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=16">
+<link rel="stylesheet" href="styles.css?v=20">
 </head>
 <body>
 <header class="site-header">
@@ -43,19 +43,32 @@
       <a href="index.html">Home</a>
       <a href="find.html">Find a Home</a>
       <a href="sell.html">Sell My Home</a>
-      <a href="owner-financing.html">Owner Financing</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="market.html">Market Updates</a>
       <a href="book.html">Book a Time</a>
       <div class="nav-drop">
-        <a href="client-sign-in.html">Log in</a>
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Explore <span aria-hidden="true">&#9662;</span></button>
+        <div class="nav-drop-menu">
+          <a href="owner-financing.html">Owner Financing</a>
+          <a href="service-areas.html">Areas Served</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="market.html">Market Updates</a>
+        </div>
+      </div>
+      <div class="nav-drop nav-drop-right">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">More <span aria-hidden="true">&#9662;</span></button>
+        <div class="nav-drop-menu">
+          <a href="index.html#questions">Questions</a>
+          <a href="index.html#get-the-app">Get the App</a>
+          <a href="contact.html">Get in Touch</a>
+        </div>
+      </div>
+      <div class="nav-drop nav-drop-right">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Log in <span aria-hidden="true">&#9662;</span></button>
         <div class="nav-drop-menu">
           <a href="https://portal.shantekelleyrealty.com/client.html">Client account</a>
           <a href="https://portal.shantekelleyrealty.com">Agent Account</a>
           <a href="find.html">Sign Up</a>
         </div>
       </div>
-      <a href="getintouch.html">Get in Touch</a>
     </div>
   </nav>
 </header>
@@ -65,8 +78,8 @@
   <section class="section">
     <div class="wrap">
       <p class="section-label">Get in Touch</p>
-      <h1>Contact Shante Kelley about your home search</h1>
-      <p>Call, text, or email. She replies the same day, or next morning at the latest.</p>
+      <h1>Contact Shante Kelley about buying, selling or renting</h1>
+      <p>Call, text, or email about buying, selling, renting or owner financing. I reply the same day, or next morning at the latest.</p>
       <p><a class="button" href="tel:+18322720861">Call or text 832-272-0861</a></p>
       <p><a class="button button-light" href="mailto:info@shantekelleyrealty.com">Email info@shantekelleyrealty.com</a></p>
       <p>Shante Kelley, MBA, PMP, Realtor, Sales Agent, Texas Signature Realty. Certified in owner financing. Houston, Texas.</p>
@@ -105,6 +118,7 @@
   <div class="wrap footer-inner">
     <div>
       <a class="footer-name" href="index.html">Shante Kelley, MBA, PMP, Realtor, Sales Agent, Texas Signature Realty</a>
+      <p>Buying, selling, renting and owner financing</p>
       <p>Certified in owner financing</p>
       <p>Houston, Texas</p>
     </div>
@@ -128,5 +142,8 @@
 <script src="app.js?v=15"></script>
 <script>window.SK_GA_MEASUREMENT_ID='G-TR5Q6ZH4YX';</script>
 <script src="/analytics-consent.js" defer></script>
+<script>
+(function(){var drops=document.querySelectorAll(".nav-drop");function closeAll(except){drops.forEach(function(d){if(d!==except){d.classList.remove("open");var b=d.querySelector(".nav-drop-btn");if(b)b.setAttribute("aria-expanded","false");}});}drops.forEach(function(d){var b=d.querySelector(".nav-drop-btn");if(!b)return;b.addEventListener("click",function(e){e.stopPropagation();var open=d.classList.contains("open");closeAll(d);d.classList.toggle("open",!open);b.setAttribute("aria-expanded",String(!open));});});document.addEventListener("click",function(){closeAll(null);});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll(null);});})();
+</script>
 </body>
 </html>
