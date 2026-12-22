@@ -508,6 +508,8 @@ input.invalid{border-color:var(--red);outline-color:var(--red)}
               </select>
               <p class="hint">A range is all I need here. Exact payoff comes later through secure documents, never on this form.</p>
             </div>
+          </div>
+          <div class="cond" id="condBehind" hidden>
             <fieldset class="field"><legend>Are you behind on payments?</legend>
               <div class="pills" data-field="behind" data-single>
                 <button type="button" class="pill">No, I am current</button>
@@ -770,6 +772,7 @@ function conditionals(){
   show("condHoa",state.hoa==="Yes");
   show("condTenants",state.tenants==="Yes, tenants");
   show("condOwe",state.owe==="Yes, I have a loan");
+  show("condBehind",state.owe==="Yes, I have a loan"||state.owe==="Not sure");
   show("listedNotice",state.alreadyListed==="Yes, it is listed");
   show("condBuyNext",state.buyNext==="Yes");
   show("condPets",state.pets==="Yes, pets");
@@ -783,7 +786,7 @@ function briefRows(){
   return [
     ["Name",name],["Email",val("email")],["Phone",val("phone")||"Not added. Optional."],
     ["Property",addr],["Timeline",pillVal("timeline")],["Price hope",val("priceHope")],
-    ["Owner",pillVal("owner")],["Home",homeBits],["Condition notes",[pillVal("repairs")?"Repairs: "+pillVal("repairs"):"",pillVal("updates")?"Updates: "+pillVal("updates"):""].filter(Boolean).join(". ")],
+    ["Owner",pillVal("owner")],["Home",homeBits],["Condition notes",[pillVal("repairs")?"Repairs: "+pillVal("repairs"):"",val("repairsDetail"),pillVal("updates")?"Updates: "+pillVal("updates"):"",val("updatesDetail")].filter(Boolean).join(". ")],
     ["Reason for selling",pillVal("reason")],["Already listed",pillVal("alreadyListed")],
     ["Open to owner financing",pillVal("ownerFinancing")],["Buy next home",pillVal("buyNext")],
     ["Next step",pillVal("nextStep")]
@@ -953,7 +956,8 @@ function renderSuccess(){
     list.appendChild(li);
   });
   if(state.buyNext==="Yes"){
-    $("buyNextText").textContent="You told me you need to buy your next home"+(val("buyWhere")?" in "+val("buyWhere"):"")+(val("buyBudget")?" with a budget of "+val("buyBudget"):"")+". I can add that search to this same account.";
+    $("buyNextText").textContent="You told me you need to buy your next home"+(val("buyWhere")?" in "+val("buyWhere"):"")+(val("buyBudget")?" with a budget of "+val("buyBudget"):"")+". That search is already on this same account, right next to your sale.";
+    var addBtn=$("addSearchBtn");addBtn.disabled=true;addBtn.textContent="Home search already on my account";
   }
 }
 
