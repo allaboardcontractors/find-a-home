@@ -210,3 +210,11 @@ a.badge { text-decoration: none; cursor: pointer; background: var(--gold); }
 .app-qr { display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; text-align: center; text-decoration: none; }
 .app-qr img { width: min(240px,70vw); height: auto; background: #fffdf4; border: 1px solid #e4d7a8; border-radius: 18px; padding: 10px; box-sizing: border-box; }
 @media (max-width: 700px) { .app-inner { grid-template-columns: 1fr; gap: 24px; text-align: center; } .app-copy p { margin-left: auto; margin-right: auto; } }
+
+/* Dropdown menu grouping, Dec 22 2026 */
+.nav-drop-btn { background: none; border: 0; color: #fff; font: inherit; font-weight: 500; padding: 13px 16px; cursor: pointer; min-height: 2.75rem; }
+.nav-drop-btn:hover, .nav-drop-btn.active, .nav-drop.open .nav-drop-btn { background: #1c1c1c; color: var(--gold); }
+.nav-drop.open .nav-drop-menu { display: block; }
+.nav-drop-menu { max-width: calc(100vw - 16px); box-sizing: border-box; }
+.nav-drop-right .nav-drop-menu { left: auto; right: 0; }
+@media (max-width: 640px) { .nav-drop-btn { padding: 11px 10px; font-size: 0.95rem; } }
