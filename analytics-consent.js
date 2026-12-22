@@ -30,17 +30,24 @@
   var css = document.createElement('style');
   css.textContent = [
     '#sk-consent{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#111;color:#fff;',
-    'border-top:3px solid #c9a227;padding:16px;font-family:inherit;box-shadow:0 -4px 24px rgba(0,0,0,.35)}',
+    'border-top:3px solid #c9a227;padding:16px;font-family:inherit;box-shadow:0 -4px 24px rgba(0,0,0,.35);',
+    'box-sizing:border-box;max-width:100vw;overflow-x:hidden}',
+    '#sk-consent *,#sk-consent *::before,#sk-consent *::after{box-sizing:border-box}',
     '#sk-consent .row{max-width:1100px;margin:0 auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}',
-    '#sk-consent p{flex:1 1 320px;margin:0;line-height:1.45;font-size:15px}',
+    '#sk-consent p{flex:1 1 320px;margin:0;line-height:1.45;font-size:15px;min-width:0}',
     '#sk-consent a{color:#e8c766}',
-    '#sk-consent .btns{display:flex;gap:10px;flex-wrap:wrap}',
-    '#sk-consent button{height:48px;min-width:150px;padding:0 18px;border-radius:8px;font-size:15px;',
-    'font-weight:600;cursor:pointer;white-space:nowrap;border:2px solid #c9a227;background:#111;color:#fff}',
+    '#sk-consent .btns{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;max-width:100%}',
+    '#sk-consent button{min-height:48px;min-width:150px;padding:10px 18px;border-radius:8px;font-size:15px;',
+    'font-weight:700;cursor:pointer;white-space:normal;overflow-wrap:break-word;text-align:center;',
+    'line-height:1.25;display:inline-flex;align-items:center;justify-content:center;',
+    'border:2px solid #c9a227;background:#111;color:#fff}',
     '#sk-consent button.accept{background:#c9a227;color:#111}',
     '#sk-consent .manage{display:none;max-width:1100px;margin:14px auto 0;line-height:1.5;font-size:15px}',
+    '#sk-consent .manage button{margin-top:10px}',
     '#sk-consent.open .manage{display:block}',
-    '@media(max-width:640px){#sk-consent .btns{width:100%}#sk-consent button{flex:1 1 45%;min-width:0}}'
+    '@media(max-width:640px){#sk-consent{padding:14px 12px}#sk-consent .btns{width:100%}',
+    '#sk-consent button{flex:1 1 44%;min-width:0;padding:10px 8px;font-size:14px}',
+    '#sk-consent button.accept{flex:1 1 100%}}'
   ].join('');
   document.head.appendChild(css);
 
