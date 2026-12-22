@@ -43,6 +43,7 @@ input:not([type="checkbox"]){min-height:2.75rem}
 .nav-inner{display:flex;flex-wrap:wrap;gap:2px}
 .topnav a{color:#fff;text-decoration:none;padding:12px 14px;font-weight:600;min-height:2.75rem;display:inline-flex;align-items:center}
 .topnav a:hover,.topnav a.active{color:var(--gold)}
+.nav-drop{position:relative;display:flex}.nav-drop-btn{background:none;border:0;color:#fff;font:inherit;font-weight:600;padding:12px 14px;cursor:pointer;min-height:2.75rem}.nav-drop-btn:hover,.nav-drop-btn.active,.nav-drop.open .nav-drop-btn{color:var(--gold)}.nav-drop-menu{display:none;position:absolute;top:100%;left:0;min-width:230px;max-width:calc(100vw - 16px);box-sizing:border-box;background:var(--black);border:1px solid var(--gold);z-index:30}.nav-drop-menu a{display:flex}.nav-drop:hover .nav-drop-menu,.nav-drop:focus-within .nav-drop-menu,.nav-drop.open .nav-drop-menu{display:block}.nav-drop-right .nav-drop-menu{left:auto;right:0}
 .preview-note{background:var(--surface2);border-bottom:1px solid var(--line);color:var(--ink);font-weight:600}
 .preview-note .wrap{padding-top:8px;padding-bottom:8px}
 
@@ -168,10 +169,33 @@ input.invalid{border-color:var(--red);outline-color:var(--red)}
     <div class="wrap nav-inner">
       <a href="index.html">Home</a>
       <a href="find.html">Find a Home</a>
-      <a href="sell.html" class="active" aria-current="page">Sell My Home</a>
-      <a href="owner-financing.html">Owner Financing</a>
+      <a class="active" aria-current="page" href="sell.html">Sell My Home</a>
       <a href="book.html">Book a Time</a>
-      <a href="contact.html">Get in Touch</a>
+      <div class="nav-drop">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Explore <span aria-hidden="true">&#9662;</span></button>
+        <div class="nav-drop-menu">
+          <a href="owner-financing.html">Owner Financing</a>
+          <a href="service-areas.html">Areas Served</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="market.html">Market Updates</a>
+        </div>
+      </div>
+      <div class="nav-drop nav-drop-right">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">More <span aria-hidden="true">&#9662;</span></button>
+        <div class="nav-drop-menu">
+          <a href="index.html#questions">Questions</a>
+          <a href="index.html#get-the-app">Get the App</a>
+          <a href="contact.html">Get in Touch</a>
+        </div>
+      </div>
+      <div class="nav-drop nav-drop-right">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Log in <span aria-hidden="true">&#9662;</span></button>
+        <div class="nav-drop-menu">
+          <a href="https://portal.shantekelleyrealty.com/client.html">Client account</a>
+          <a href="https://portal.shantekelleyrealty.com">Agent Account</a>
+          <a href="find.html">Sign Up</a>
+        </div>
+      </div>
     </div>
   </nav>
 </header>
@@ -1039,6 +1063,9 @@ $("sellForm").addEventListener("submit",function(e){e.preventDefault();});
 conditionals();renderBrief();renderDots();goTo(1);
 window.scrollTo(0,0);
 })();
+</script>
+<script>
+(function(){var drops=document.querySelectorAll(".nav-drop");function closeAll(except){drops.forEach(function(d){if(d!==except){d.classList.remove("open");var b=d.querySelector(".nav-drop-btn");if(b)b.setAttribute("aria-expanded","false");}});}drops.forEach(function(d){var b=d.querySelector(".nav-drop-btn");if(!b)return;b.addEventListener("click",function(e){e.stopPropagation();var open=d.classList.contains("open");closeAll(d);d.classList.toggle("open",!open);b.setAttribute("aria-expanded",String(!open));});});document.addEventListener("click",function(){closeAll(null);});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll(null);});})();
 </script>
 </body>
 </html>
