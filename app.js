@@ -296,7 +296,7 @@
     }
     text($("fBudgetLabel"), buy ? "Purchase budget (total price)" : "Monthly rent budget");
     text($("fMoveLabel"), buy ? "Target move date" : "Move date");
-    text($("fIncomeHint"), buy ? "This helps Shante and her underwriter match you with homes you can qualify for." : "Landlords usually look for income about 3 times the rent.");
+    text($("fIncomeHint"), buy ? "This helps us and our underwriter match you with homes you can qualify for." : "Landlords usually look for income about 3 times the rent.");
     text($("briefBudgetLabel"), buy ? "Purchase budget" : "Budget");
     text($("briefMoveLabel"), buy ? "Target move date" : "Move date");
     ["briefHistoryLabel","briefHistory","briefSection8Label","briefSection8"].forEach(function (id) { if ($(id)) $(id).hidden = buy; });
@@ -482,7 +482,7 @@
     fd.set("_subject", "New home search application");
     fd.set("_template", "basic");
     fd.set("_captcha", "false");
-    fd.set("_autoresponse", "Thank you. Your home search was sent to Shante Kelley. If you do not hear from her within one business day, call or text 832 272 0861.");
+    fd.set("_autoresponse", "Thank you. Your home search was sent to Shante Kelley. If you do not hear from us within one business day, call or text 832 272 0861.");
     function sendCopy(intakeNote) {
       fd.set("crmIntake", intakeNote);
       return fetch("https://formsubmit.co/ajax/shantekelley75@gmail.com", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(Object.fromEntries(fd)) });
@@ -507,7 +507,7 @@
       Array.prototype.forEach.call(finderForm.elements, function (el) { el.disabled = true; });
     }
     function showFailed() {
-      if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = "Send my search to Shante"; }
+      if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = "Send my search"; }
       $("sendError").hidden = false;
       $("sendError").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
@@ -518,11 +518,11 @@
           ? ("Client record " + (res.data.merged ? "merged" : "created"))
           : "Client record intake FAILED, create the client record by hand";
         if (res.ok && res.data.accountActive) {
-          fd.set("_autoresponse", "Thank you. Your home search was sent to Shante Kelley. Your client account is set up. Watch for a welcome email with your client code so you can sign in and see your homes. If you do not hear from her within one business day, call or text 832 272 0861.");
+          fd.set("_autoresponse", "Thank you. Your home search was sent to us. Your client account is set up. Watch for a welcome email with your client code so you can sign in and see your homes. If you do not hear from us within one business day, call or text 832 272 0861.");
         } else if (res.ok && res.data.verificationRequired) {
-          fd.set("_autoresponse", "Thank you. Your home search was sent to Shante Kelley. Check your email and verify it with the link or code in the verification email. Verification is needed before booking a tour. If you do not hear from her within one business day, call or text 832 272 0861.");
+          fd.set("_autoresponse", "Thank you. Your home search was sent to us. Check your email and verify it with the link or code in the verification email. Verification is needed before booking a tour. If you do not hear from us within one business day, call or text 832 272 0861.");
         } else if (res.ok && res.data.missingDetails && res.data.missingDetails.length) {
-          fd.set("_autoresponse", "Thank you. Your details were sent to Shante Kelley, but your account is not set up yet. Still missing: " + res.data.missingDetails.join(", ") + ". Please answer those on the Find a Home form so your account can be set up.");
+          fd.set("_autoresponse", "Thank you. Your details were sent to us, but your account is not set up yet. Still missing: " + res.data.missingDetails.join(", ") + ". Please answer those on the Find a Home form so your account can be set up.");
         }
         return sendCopy(note).then(function (r) { if (!r.ok) throw new Error("send failed"); showSent(res.data); });
       })
@@ -686,7 +686,7 @@
       var mls = document.createElement("p"); mls.textContent = "MLS #" + h.mls;
       var detail = document.createElement("p"); detail.textContent = h.detail;
       var credit = document.createElement("p"); credit.textContent = h.credit;
-      var avail = document.createElement("p"); avail.textContent = "Availability and price to be confirmed with Shante.";
+      var avail = document.createElement("p"); avail.textContent = "Availability and price to be confirmed with us.";
       var actions = document.createElement("div"); actions.className = "card-actions";
       var ask = document.createElement("a"); ask.className = "button";
       var askBody = encodeURIComponent("Hi Shante, I would like to ask about " + h.address + ", " + h.cityLine + " at " + h.priceText + ", MLS #" + h.mls + ".");
@@ -949,7 +949,7 @@
     var subject = encodeURIComponent("Booking request, " + service + ", " + name);
     $("emailBooking").href = "mailto:" + EMAIL + "?subject=" + subject + "&body=" + body;
     var chatStatus = $("bookingChatStatus");
-    if (chatStatus) { chatStatus.textContent = "Sending your booking request to Shante."; chatStatus.hidden = false; }
+    if (chatStatus) { chatStatus.textContent = "Sending your booking request to us."; chatStatus.hidden = false; }
     $("bookingSummary").hidden = true;
     var botField = document.querySelector("#bookingForm [name='bot-field']");
     var key = JSON.stringify([name, email, phone, service, requestedDate, requestedTime, note]);
@@ -994,11 +994,11 @@
       text($("bookingSummaryText"), service + " on " + dayText + " at " + pickedTime + " Central, for " + name + ". Shante will confirm by phone or email.");
       $("bookingSummary").hidden = false;
       $("bookingSummary").scrollIntoView({ behavior: "smooth", block: "nearest" });
-      if (chatStatus) chatStatus.textContent = note ? "Booking request and message sent to Shante." : "Booking request sent to Shante.";
+      if (chatStatus) chatStatus.textContent = note ? "Booking request and message sent to us." : "Booking request sent to us.";
     }).catch(function () {
       text($("bookingError"), "Your booking request did not go through online. Please use the email link below or text Shante.");
       $("bookingError").hidden = false;
-      text($("bookingSummaryText"), "Please email the request to Shante so she can confirm your time.");
+      text($("bookingSummaryText"), "Please email the request to us so we can confirm your time.");
       $("bookingSummary").hidden = false;
       $("bookingSummary").scrollIntoView({ behavior: "smooth", block: "nearest" });
       if (chatStatus) { chatStatus.hidden = true; chatStatus.textContent = ""; }
