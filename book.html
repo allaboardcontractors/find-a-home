@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Shante Kelley Realty">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
-<title>Book a Home Search Call or Tour in Houston | Shante Kelley, MBA, PMP, Realtor</title>
+<title>Book a Home Search, Tour or Selling Consultation in Houston | Shante Kelley, MBA, PMP, Realtor</title>
 <meta name="description" content="Book a home search call, showing tour or listing consultation with Shante Kelley, MBA, PMP, Realtor serving Houston and surrounding areas.">
 <link rel="canonical" href="https://shantekelleyrealty.com/book.html">
 <meta property="og:type" content="website">
@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=17">
+<link rel="stylesheet" href="styles.css?v=20">
 </head>
 <body>
 <header class="site-header">
@@ -43,19 +43,32 @@
       <a href="index.html">Home</a>
       <a href="find.html">Find a Home</a>
       <a href="sell.html">Sell My Home</a>
-      <a href="owner-financing.html">Owner Financing</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="market.html">Market Updates</a>
-      <a href="book.html">Book a Time</a>
+      <a class="active" aria-current="page" href="book.html">Book a Time</a>
       <div class="nav-drop">
-        <a href="client-sign-in.html">Log in</a>
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Explore <span aria-hidden="true">&#9662;</span></button>
+        <div class="nav-drop-menu">
+          <a href="owner-financing.html">Owner Financing</a>
+          <a href="service-areas.html">Areas Served</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="market.html">Market Updates</a>
+        </div>
+      </div>
+      <div class="nav-drop nav-drop-right">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">More <span aria-hidden="true">&#9662;</span></button>
+        <div class="nav-drop-menu">
+          <a href="index.html#questions">Questions</a>
+          <a href="index.html#get-the-app">Get the App</a>
+          <a href="contact.html">Get in Touch</a>
+        </div>
+      </div>
+      <div class="nav-drop nav-drop-right">
+        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">Log in <span aria-hidden="true">&#9662;</span></button>
         <div class="nav-drop-menu">
           <a href="https://portal.shantekelleyrealty.com/client.html">Client account</a>
           <a href="https://portal.shantekelleyrealty.com">Agent Account</a>
           <a href="find.html">Sign Up</a>
         </div>
       </div>
-      <a href="contact.html">Get in Touch</a>
     </div>
   </nav>
 </header>
@@ -64,7 +77,7 @@
 <section id="booking" class="section sage-band">
     <div class="wrap">
       <p class="section-label">Tool 3</p>
-      <h1>Book a home search call or tour with Shante</h1>
+      <h1>Book a home search call, tour or selling consultation with Shante</h1>
       <p>For clients already spoken with. Pick a service, pick a day, pick a time, then send the request. Your message goes to Shante in your private chat.</p>
       <div class="booking-grid">
         <div>
@@ -132,6 +145,7 @@
   <div class="wrap footer-inner">
     <div>
       <a class="footer-name" href="index.html">Shante Kelley, MBA, PMP, Realtor, Sales Agent, Texas Signature Realty</a>
+      <p>Buying, selling, renting and owner financing</p>
       <p>Certified in owner financing</p>
       <p>Houston, Texas</p>
     </div>
@@ -155,5 +169,8 @@
 <script src="app.js?v=16"></script>
 <script>window.SK_GA_MEASUREMENT_ID='G-TR5Q6ZH4YX';</script>
 <script src="/analytics-consent.js" defer></script>
+<script>
+(function(){var drops=document.querySelectorAll(".nav-drop");function closeAll(except){drops.forEach(function(d){if(d!==except){d.classList.remove("open");var b=d.querySelector(".nav-drop-btn");if(b)b.setAttribute("aria-expanded","false");}});}drops.forEach(function(d){var b=d.querySelector(".nav-drop-btn");if(!b)return;b.addEventListener("click",function(e){e.stopPropagation();var open=d.classList.contains("open");closeAll(d);d.classList.toggle("open",!open);b.setAttribute("aria-expanded",String(!open));});});document.addEventListener("click",function(){closeAll(null);});document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll(null);});})();
+</script>
 </body>
 </html>
