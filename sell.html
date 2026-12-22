@@ -1,0 +1,1044 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Sell My Home | Shante Kelley Realty</title>
+<meta name="description" content="Tell me about your home and I will post your price opinion in your private seller account within 24 hours. Shante Kelley, MBA, PMP, Realtor, Texas Signature Realty.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --surface:#ffffff; --surface2:#f7f3e8;
+  --gold:#c9a227; --gold-deep:#a8861d; --gold-soft:#e8d48a;
+  --black:#0a0a0a; --ink:#141414; --muted:#5a5a5a;
+  --line:#d9c98a; --line-soft:#e5e5e5; --red:#b42318;
+  --green:#14532d; --green-deep:#0e4023;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-size:1.18rem;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:"Cinzel",Georgia,serif;color:var(--black);line-height:1.2;margin-top:0}
+h1{font-size:clamp(1.9rem,5vw,3rem)}
+h2{font-size:clamp(1.35rem,3.5vw,1.8rem);margin-bottom:6px}
+h3{font-size:1.15rem}
+a{color:var(--gold-deep)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+button,select,summary{min-height:2.25rem}
+input:not([type="checkbox"]){min-height:2.75rem}
+
+/* Header matching Find a Home */
+.site-header{background:var(--bg);border-bottom:1px solid #c0c0c0}
+.site-header::after{content:"";display:block;height:3px;background:linear-gradient(90deg,var(--gold),#c0c0c0,var(--gold))}
+.header-inner{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:flex-start;padding-top:20px;padding-bottom:16px}
+.site-name{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:clamp(1.5rem,4.5vw,2.2rem);font-weight:700;color:var(--black);letter-spacing:.02em;text-decoration:none;display:block;line-height:1.15}
+.site-broker{letter-spacing:.12em;text-transform:uppercase;font-size:1rem;font-weight:700;margin:4px 0 0;color:var(--gold-deep)}
+.site-area{margin:4px 0 0;color:var(--muted)}
+.header-contact{display:flex;flex-direction:column;gap:2px}
+.header-contact a{font-weight:600;color:var(--ink);padding:3px 0}
+.topnav{background:var(--black);border-bottom:2px solid var(--gold)}
+.nav-inner{display:flex;flex-wrap:wrap;gap:2px}
+.topnav a{color:#fff;text-decoration:none;padding:12px 14px;font-weight:600;min-height:2.75rem;display:inline-flex;align-items:center}
+.topnav a:hover,.topnav a.active{color:var(--gold)}
+.preview-note{background:var(--surface2);border-bottom:1px solid var(--line);color:var(--ink);font-weight:600}
+.preview-note .wrap{padding-top:8px;padding-bottom:8px}
+
+.section{padding:34px 0 56px}
+.section-label{letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;font-weight:700;color:var(--gold-deep);margin:0 0 6px}
+.lede{max-width:46rem;margin:0 0 8px}
+.finder-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:28px;align-items:start;margin-top:22px}
+@media (max-width:860px){.finder-grid{grid-template-columns:1fr}}
+
+/* Progress */
+.progress-card{border:1px solid var(--line);border-radius:12px;background:var(--surface2);padding:14px 16px;margin-bottom:20px}
+.progress-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700;color:var(--black)}
+.progress-track{height:10px;border-radius:999px;background:#e9e2cb;margin-top:10px;overflow:hidden}
+.progress-fill{height:100%;width:14%;background:linear-gradient(90deg,var(--gold-deep),var(--gold));border-radius:999px;transition:width .35s ease}
+.step-dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.step-dot{border:1px solid #999;background:#fff;color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:1rem;font-weight:600;cursor:pointer;min-height:2.25rem}
+.step-dot.current{background:var(--black);color:var(--gold);border-color:var(--black)}
+.step-dot.done{background:var(--gold);color:var(--black);border-color:var(--gold)}
+
+.step-panel{border:1px solid var(--line-soft);border-radius:14px;padding:22px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.05)}
+@media (max-width:560px){.step-panel{padding:18px 16px}}
+.step-intro{color:var(--muted);margin:0 0 18px}
+.field{margin-bottom:20px}
+.field>label,.field>legend{font-weight:700;color:var(--black);display:block;margin-bottom:6px;font-size:1.15rem}
+fieldset.field{border:0;padding:0;margin-left:0;margin-right:0;min-width:0}
+.hint{color:var(--muted);font-size:1.02rem;margin:6px 0 0}
+input[type="text"],input[type="email"],input[type="tel"],input[type="number"],input[type="month"],select,textarea{width:100%;font:inherit;font-size:1.12rem;padding:11px 12px;border:1px solid #999;border-radius:8px;background:var(--surface);color:var(--ink)}
+textarea{resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold-deep)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:560px){.two-col{grid-template-columns:1fr}}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font:inherit;font-size:1.08rem;font-weight:600;padding:9px 16px;border:1px solid #999;border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer;min-height:2.75rem}
+.pill.active{background:var(--gold);color:var(--black);border-color:var(--gold)}
+.pill:focus-visible,.step-dot:focus-visible,.button:focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px}
+.cond{border-left:3px solid var(--gold);background:var(--surface2);border-radius:0 10px 10px 0;padding:14px 16px 4px;margin:-6px 0 20px}
+.notice{border:1px solid var(--line);background:var(--surface2);border-radius:10px;padding:14px 16px;margin:0 0 20px}
+.notice p{margin:0}
+.error{color:var(--red);font-weight:700}
+.field-error{color:var(--red);font-weight:700;margin:6px 0 0}
+input.invalid{border-color:var(--red);outline-color:var(--red)}
+.consent{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line-soft);border-radius:10px;padding:14px 16px;margin-bottom:12px;cursor:pointer}
+.consent input{width:22px;height:22px;margin-top:4px;flex:0 0 auto;accent-color:var(--green)}
+.consent span{font-size:1.08rem}
+.upload-box{border:2px dashed var(--gold-deep);border-radius:12px;background:var(--surface2);padding:20px;text-align:center}
+.upload-box input{width:100%;font:inherit;font-size:1.05rem}
+.photo-names{margin:10px 0 0;font-weight:600;color:var(--black)}
+
+/* Buttons: even height, bold, centered. Dark green primary, gold secondary. */
+.nav-row{display:flex;gap:12px;margin-top:24px}
+.button{flex:1;display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:3.25rem;padding:12px 20px;border-radius:8px;border:1px solid var(--green);background:var(--green);color:#fff;font:inherit;font-size:1.15rem;font-weight:700;cursor:pointer;text-decoration:none}
+.button:hover{background:var(--green-deep)}
+.button-gold{background:var(--gold);border-color:var(--gold);color:var(--black)}
+.button-gold:hover{background:var(--gold-deep);color:#fff}
+.button-black{background:var(--black);border-color:var(--black);color:#fff}
+.button-black:hover{background:#1c1c1c;color:var(--gold)}
+.button[disabled]{opacity:.5;cursor:not-allowed}
+.save-note{color:var(--muted);font-size:1rem;text-align:center;margin:12px 0 0}
+
+/* Brief aside like Find a Home */
+.brief{border:1px solid var(--line);border-radius:14px;background:var(--surface2);padding:20px;position:sticky;top:16px}
+@media (max-width:860px){.brief{position:static}}
+.brief h3{margin-bottom:2px}
+.brief dl{margin:14px 0 0}
+.brief dt{font-weight:700;color:var(--black);margin-top:12px}
+.brief dd{margin:0;color:var(--ink)}
+.brief .empty{color:var(--muted)}
+
+/* Review */
+.review-group{border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.review-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.review-head h3{margin:0}
+.edit-btn{font:inherit;font-weight:700;background:#fff;border:1px solid var(--gold-deep);color:var(--gold-deep);border-radius:999px;padding:6px 16px;cursor:pointer;min-height:2.5rem}
+.review-group dl{margin:10px 0 0;display:grid;grid-template-columns:minmax(9rem,.9fr) 1.4fr;gap:4px 16px}
+@media (max-width:560px){.review-group dl{grid-template-columns:1fr}.review-group dt{margin-top:8px}}
+.review-group dt{font-weight:700;color:var(--black)}
+.review-group dd{margin:0}
+
+/* Success account */
+.account-card{border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;background:#fff}
+.account-card h3{margin-bottom:8px}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-weight:700;color:var(--black)}
+.status-list{list-style:none;margin:10px 0 0;padding:0}
+.status-list li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line-soft)}
+.status-list li:last-child{border-bottom:0}
+.dot{flex:0 0 auto;width:14px;height:14px;border-radius:50%;margin-top:7px;border:2px solid var(--gold-deep);background:#fff}
+.dot.done{background:var(--green);border-color:var(--green)}
+.dot.now{background:var(--gold);border-color:var(--gold-deep)}
+.status-list .what{font-weight:700;color:var(--black)}
+.status-list .when{color:var(--muted)}
+.empty-state{border:1px dashed #bbb;border-radius:10px;padding:16px;color:var(--muted);margin-top:10px}
+
+/* Agent notes */
+.agent-notes{margin-top:34px;border:1px solid var(--black);border-radius:14px;overflow:hidden}
+.agent-notes summary{background:var(--black);color:var(--gold);font-family:"Cinzel",Georgia,serif;font-weight:700;padding:16px 20px;cursor:pointer;min-height:3rem}
+.agent-notes .notes-body{padding:18px 22px;background:#fff}
+.agent-notes li{margin-bottom:8px}
+
+.site-footer{background:var(--black);color:#fff;padding:34px 0 40px;border-top:3px solid var(--gold);margin-top:20px}
+.footer-name{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:1.35rem;font-weight:700;color:var(--gold);text-decoration:none}
+.footer-contact a{color:#fff;font-weight:600;display:block;padding:3px 0}
+.footer-grid{display:flex;flex-wrap:wrap;gap:18px 48px;justify-content:space-between}
+.fine-print{color:#cfcfcf;font-size:1rem;margin-top:20px}
+[hidden]{display:none !important}
+@media (prefers-reduced-motion:reduce){.progress-fill{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div>
+      <a class="site-name" href="#" onclick="return false">Shante Kelley, MBA, PMP, Realtor, Sales Agent</a>
+      <p class="site-broker">Texas Signature Realty</p>
+      <p class="site-area">Houston and surrounding areas</p>
+    </div>
+    <div class="header-contact">
+      <a href="tel:+18322720861">Call or text 832 272 0861</a>
+      <a href="mailto:info@shantekelleyrealty.com">info@shantekelleyrealty.com</a>
+    </div>
+  </div>
+  <nav class="topnav" aria-label="Pages">
+    <div class="wrap nav-inner">
+      <a href="#" onclick="return false">Home</a>
+      <a href="#" onclick="return false">Find a Home</a>
+      <a href="#" class="active" onclick="return false" aria-current="page">Sell My Home</a>
+      <a href="#" onclick="return false">Owner Financing</a>
+      <a href="#" onclick="return false">Book a Time</a>
+      <a href="#" onclick="return false">Get in Touch</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="section">
+  <div class="wrap">
+    <p class="section-label">Sell My Home</p>
+    <h1>Tell me about your home and I will price it for you</h1>
+    <p class="lede">Fill in what you can. The first step creates your free seller account, and the rest helps me give you a real price opinion instead of a guess. I will never ask for your Social Security number, loan account number, or exact payoff on this form. Anything sensitive comes later through secure documents.</p>
+
+    <div class="finder-grid">
+      <div>
+        <div class="progress-card" id="progressCard">
+          <div class="progress-top"><span id="progressLabel">Step 1 of 7. Quick start</span><span id="progressPct">14%</span></div>
+          <div class="progress-track" role="progressbar" aria-label="Form progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="14" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="step-dots" id="stepDots"></div>
+        </div>
+
+        <form id="sellForm" novalidate>
+
+        <!-- STEP 1 -->
+        <section class="step-panel" data-step="1">
+          <h2>Quick start</h2>
+          <p class="step-intro">This first step creates your seller account. I will email you a welcome message with a portal login button so you can sign in and watch your price opinion, documents, showing feedback, and offers in one place.</p>
+          <div class="two-col">
+            <div class="field"><label for="firstName">First name</label><input id="firstName" type="text" autocomplete="given-name"><p class="field-error" id="errFirstName" hidden>Please add your first name.</p></div>
+            <div class="field"><label for="lastName">Last name</label><input id="lastName" type="text" autocomplete="family-name"><p class="field-error" id="errLastName" hidden>Please add your last name.</p></div>
+          </div>
+          <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"><p class="hint">Your account and welcome email go here.</p><p class="field-error" id="errEmail" hidden>Please add a valid email so I can create your account.</p></div>
+          <div class="field"><label for="phone">Phone (optional)</label><input id="phone" type="tel" autocomplete="tel" placeholder="10 digit phone number"><p class="hint">Optional. Your account gets created with or without a phone number.</p></div>
+          <div class="field"><label for="address">Property address</label><input id="address" type="text" autocomplete="street-address" placeholder="Street address"><p class="field-error" id="errAddress" hidden>Please add the property address.</p></div>
+          <div class="two-col">
+            <div class="field"><label for="city">City</label><input id="city" type="text" autocomplete="address-level2"><p class="field-error" id="errCity" hidden>Please add the city.</p></div>
+            <div class="field"><label for="zip">ZIP code</label><input id="zip" type="text" inputmode="numeric" autocomplete="postal-code"><p class="field-error" id="errZip" hidden>Please add the ZIP code.</p></div>
+          </div>
+          <fieldset class="field"><legend>How soon do you want to sell?</legend>
+            <div class="pills" data-field="timeline" data-single>
+              <button type="button" class="pill">As soon as possible</button>
+              <button type="button" class="pill">1 to 3 months</button>
+              <button type="button" class="pill">3 to 6 months</button>
+              <button type="button" class="pill">6 to 12 months</button>
+              <button type="button" class="pill">Just thinking about it</button>
+            </div>
+          </fieldset>
+          <div class="field"><label for="priceHope">Price you are hoping for</label>
+            <select id="priceHope">
+              <option value="">Choose one</option>
+              <option>Under $150,000</option><option>$150,000 to $250,000</option><option>$250,000 to $350,000</option>
+              <option>$350,000 to $450,000</option><option>$450,000 to $600,000</option><option>$600,000 to $800,000</option>
+              <option>$800,000 or more</option><option>Not sure yet. I want your opinion first.</option>
+            </select>
+            <p class="hint">A hope is fine. I will tell you honestly what the market supports.</p>
+          </div>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="step-panel" data-step="2" hidden>
+          <h2>About you</h2>
+          <p class="step-intro">A few quick questions so I know who I am working with and how to reach you.</p>
+          <fieldset class="field"><legend>Are you the owner of this home?</legend>
+            <div class="pills" data-field="owner" data-single>
+              <button type="button" class="pill">Yes, I own it</button>
+              <button type="button" class="pill">I am helping a family member</button>
+              <button type="button" class="pill">Estate or inherited home</button>
+              <button type="button" class="pill">No</button>
+            </div>
+          </fieldset>
+          <fieldset class="field"><legend>Is anyone else on the title with you?</legend>
+            <div class="pills" data-field="titleOthers" data-single>
+              <button type="button" class="pill">Just me</button>
+              <button type="button" class="pill">Yes, someone else too</button>
+              <button type="button" class="pill">Not sure</button>
+            </div>
+          </fieldset>
+          <div class="cond" id="condTitleNames" hidden>
+            <div class="field"><label for="titleNames">Who else is on the title?</label><input id="titleNames" type="text" placeholder="Names, and how to reach them if you know"><p class="hint">Everyone on the title signs at closing, so I plan for that early.</p></div>
+          </div>
+          <fieldset class="field"><legend>Do you live in the home now?</legend>
+            <div class="pills" data-field="liveIn" data-single>
+              <button type="button" class="pill">Yes, I live there</button>
+              <button type="button" class="pill">No, it is empty</button>
+              <button type="button" class="pill">Tenants live there</button>
+              <button type="button" class="pill">Family stays there</button>
+            </div>
+          </fieldset>
+          <fieldset class="field"><legend>Best way to reach you</legend>
+            <div class="pills" data-field="contactMethod" data-single>
+              <button type="button" class="pill">Call</button>
+              <button type="button" class="pill">Text</button>
+              <button type="button" class="pill">Email</button>
+            </div>
+          </fieldset>
+          <fieldset class="field"><legend>Best time to reach you</legend>
+            <div class="pills" data-field="contactTime" data-single>
+              <button type="button" class="pill">Morning</button>
+              <button type="button" class="pill">Afternoon</button>
+              <button type="button" class="pill">Evening</button>
+              <button type="button" class="pill">Weekends</button>
+            </div>
+          </fieldset>
+        </section>
+
+        <!-- STEP 3 -->
+        <section class="step-panel" data-step="3" hidden>
+          <h2>About the home</h2>
+          <p class="step-intro">Answer what you know. Leave anything blank that you are not sure about and I will pull it from county and MLS records.</p>
+          <fieldset class="field"><legend>Type of home</legend>
+            <div class="pills" data-field="homeType" data-single>
+              <button type="button" class="pill">House</button>
+              <button type="button" class="pill">Townhome</button>
+              <button type="button" class="pill">Condo</button>
+              <button type="button" class="pill">Duplex</button>
+              <button type="button" class="pill">Land</button>
+              <button type="button" class="pill">Other</button>
+            </div>
+          </fieldset>
+          <div class="two-col">
+            <fieldset class="field"><legend>Bedrooms</legend>
+              <div class="pills" data-field="beds" data-single>
+                <button type="button" class="pill">1</button><button type="button" class="pill">2</button>
+                <button type="button" class="pill">3</button><button type="button" class="pill">4</button>
+                <button type="button" class="pill">5 or more</button>
+              </div>
+            </fieldset>
+            <fieldset class="field"><legend>Bathrooms</legend>
+              <div class="pills" data-field="baths" data-single>
+                <button type="button" class="pill">1</button><button type="button" class="pill">1.5</button>
+                <button type="button" class="pill">2</button><button type="button" class="pill">2.5</button>
+                <button type="button" class="pill">3</button><button type="button" class="pill">4 or more</button>
+              </div>
+            </fieldset>
+          </div>
+          <div class="two-col">
+            <div class="field"><label for="sqft">Square feet</label><input id="sqft" type="text" inputmode="numeric" placeholder="Example: 1,850"><p class="hint">Only if you know it.</p></div>
+            <div class="field"><label for="lotSize">Lot size</label><input id="lotSize" type="text" placeholder="Example: 0.25 acres"><p class="hint">Acres or square feet, either way.</p></div>
+          </div>
+          <div class="two-col">
+            <div class="field"><label for="yearBuilt">Year built</label><input id="yearBuilt" type="text" inputmode="numeric" placeholder="Example: 2004"></div>
+            <fieldset class="field"><legend>Garage</legend>
+              <div class="pills" data-field="garage" data-single>
+                <button type="button" class="pill">None</button><button type="button" class="pill">1 car</button>
+                <button type="button" class="pill">2 car</button><button type="button" class="pill">3 or more</button>
+                <button type="button" class="pill">Carport</button>
+              </div>
+            </fieldset>
+          </div>
+          <fieldset class="field"><legend>Pool</legend>
+            <div class="pills" data-field="pool" data-single>
+              <button type="button" class="pill">No pool</button>
+              <button type="button" class="pill">Private pool</button>
+              <button type="button" class="pill">Community pool</button>
+            </div>
+          </fieldset>
+          <fieldset class="field"><legend>Is there an HOA?</legend>
+            <div class="pills" data-field="hoa" data-single>
+              <button type="button" class="pill">Yes</button>
+              <button type="button" class="pill">No</button>
+              <button type="button" class="pill">Not sure</button>
+            </div>
+          </fieldset>
+          <div class="cond" id="condHoa" hidden>
+            <div class="two-col">
+              <div class="field"><label for="hoaAmount">HOA amount</label><input id="hoaAmount" type="text" inputmode="numeric" placeholder="Example: $650"></div>
+              <div class="field"><label for="hoaHowOften">How often</label>
+                <select id="hoaHowOften"><option value="">Choose one</option><option>Monthly</option><option>Quarterly</option><option>Yearly</option></select>
+              </div>
+            </div>
+          </div>
+          <fieldset class="field"><legend>Has the home ever flooded?</legend>
+            <div class="pills" data-field="flooded" data-single>
+              <button type="button" class="pill">No</button>
+              <button type="button" class="pill">Yes</button>
+              <button type="button" class="pill">Not sure</button>
+            </div>
+          </fieldset>
+          <div class="field"><label for="floodZone">Flood zone, if you know it</label><input id="floodZone" type="text" placeholder="Example: Zone X, or flood insurance required"><p class="hint">Leave blank if you do not know. I will check.</p></div>
+          <fieldset class="field"><legend>Are tenants in the home?</legend>
+            <div class="pills" data-field="tenants" data-single>
+              <button type="button" class="pill">No tenants</button>
+              <button type="button" class="pill">Yes, tenants</button>
+            </div>
+          </fieldset>
+          <div class="cond" id="condTenants" hidden>
+            <div class="two-col">
+              <div class="field"><label for="leaseEnd">Lease end date</label><input id="leaseEnd" type="month"></div>
+              <div class="field"><label for="rentAmount">Monthly rent</label><input id="rentAmount" type="text" inputmode="numeric" placeholder="Example: $1,600"></div>
+            </div>
+            <p class="hint">A lease in place changes who can buy and how showings work, so this helps me plan.</p>
+          </div>
+        </section>
+
+        <!-- STEP 4 -->
+        <section class="step-panel" data-step="4" hidden>
+          <h2>Condition of the home</h2>
+          <p class="step-intro">Be honest here. Condition drives price more than anything, and I would rather plan around the truth than get surprised later.</p>
+          <div class="two-col">
+            <div class="field"><label for="roofAge">Roof age</label>
+              <select id="roofAge"><option value="">Choose one</option><option>Under 5 years</option><option>5 to 10 years</option><option>10 to 15 years</option><option>15 to 20 years</option><option>Over 20 years</option><option>Not sure</option></select>
+            </div>
+            <div class="field"><label for="acAge">AC age</label>
+              <select id="acAge"><option value="">Choose one</option><option>Under 5 years</option><option>5 to 10 years</option><option>10 to 15 years</option><option>Over 15 years</option><option>Window units</option><option>Not sure</option></select>
+            </div>
+          </div>
+          <fieldset class="field"><legend>Updates you have done</legend>
+            <div class="pills" data-field="updates" data-multi>
+              <button type="button" class="pill">Kitchen</button><button type="button" class="pill">Bathrooms</button>
+              <button type="button" class="pill">Flooring</button><button type="button" class="pill">Paint inside</button>
+              <button type="button" class="pill">Paint outside</button><button type="button" class="pill">Roof</button>
+              <button type="button" class="pill">AC system</button><button type="button" class="pill">Water heater</button>
+              <button type="button" class="pill">Windows</button><button type="button" class="pill">None yet</button>
+            </div>
+            <p class="hint">Pick every update that applies.</p>
+          </fieldset>
+          <div class="field"><label for="updatesDetail">Tell me about the updates</label><textarea id="updatesDetail" rows="3" placeholder="What was done, and about when"></textarea></div>
+          <fieldset class="field"><legend>Repairs the home needs</legend>
+            <div class="pills" data-field="repairs" data-multi>
+              <button type="button" class="pill">Roof</button><button type="button" class="pill">AC</button>
+              <button type="button" class="pill">Foundation</button><button type="button" class="pill">Plumbing</button>
+              <button type="button" class="pill">Electrical</button><button type="button" class="pill">Paint</button>
+              <button type="button" class="pill">Flooring</button><button type="button" class="pill">Yard or fence</button>
+              <button type="button" class="pill">Other</button><button type="button" class="pill">None that I know of</button>
+            </div>
+          </fieldset>
+          <div class="field"><label for="repairsDetail">Tell me about the repairs</label><textarea id="repairsDetail" rows="3" placeholder="Anything broken, leaking, or worn out"></textarea></div>
+          <fieldset class="field"><legend>Foundation issues?</legend>
+            <div class="pills" data-field="foundation" data-single>
+              <button type="button" class="pill">No issues</button>
+              <button type="button" class="pill">Yes, repaired</button>
+              <button type="button" class="pill">Yes, not repaired</button>
+              <button type="button" class="pill">Not sure</button>
+            </div>
+          </fieldset>
+          <div class="two-col">
+            <fieldset class="field"><legend>Water damage?</legend>
+              <div class="pills" data-field="waterDamage" data-single>
+                <button type="button" class="pill">No</button><button type="button" class="pill">Yes, repaired</button>
+                <button type="button" class="pill">Yes, still there</button><button type="button" class="pill">Not sure</button>
+              </div>
+            </fieldset>
+            <fieldset class="field"><legend>Fire damage?</legend>
+              <div class="pills" data-field="fireDamage" data-single>
+                <button type="button" class="pill">No</button><button type="button" class="pill">Yes, repaired</button>
+                <button type="button" class="pill">Yes, still there</button><button type="button" class="pill">Not sure</button>
+              </div>
+            </fieldset>
+          </div>
+          <fieldset class="field"><legend>Additions or big work with permits?</legend>
+            <div class="pills" data-field="permits" data-single>
+              <button type="button" class="pill">No additions</button>
+              <button type="button" class="pill">Yes, with permits</button>
+              <button type="button" class="pill">Work done, permits not sure</button>
+              <button type="button" class="pill">Not sure</button>
+            </div>
+          </fieldset>
+          <fieldset class="field"><legend>Do you have a survey?</legend>
+            <div class="pills" data-field="survey" data-single>
+              <button type="button" class="pill">Yes, I have one</button>
+              <button type="button" class="pill">No</button>
+              <button type="button" class="pill">Not sure</button>
+            </div>
+            <p class="hint">A survey you already have can save you money at closing.</p>
+          </fieldset>
+          <div class="field"><label for="photos">Photos of the home</label>
+            <div class="upload-box">
+              <p style="margin:0 0 10px"><strong>Add photos if you have them.</strong> Front of the home, kitchen, bathrooms, and backyard help me price it faster.</p>
+              <input id="photos" type="file" accept="image/*" multiple>
+              <p class="photo-names" id="photoNames" hidden></p>
+              <p class="hint">Photos stay on your device with this form. After you send it, I will ask you to add photos inside your private account so they stay private.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 5 -->
+        <section class="step-panel" data-step="5" hidden>
+          <h2>Your selling situation</h2>
+          <p class="step-intro">This part stays between you and me. It helps me protect your price and your timeline.</p>
+          <fieldset class="field"><legend>Why are you selling?</legend>
+            <div class="pills" data-field="reason" data-single>
+              <button type="button" class="pill">Moving up</button>
+              <button type="button" class="pill">Downsizing</button>
+              <button type="button" class="pill">Relocating</button>
+              <button type="button" class="pill">Job change</button>
+              <button type="button" class="pill">Divorce</button>
+              <button type="button" class="pill">Estate or inherited</button>
+              <button type="button" class="pill">Investment property</button>
+              <button type="button" class="pill">Financial reasons</button>
+              <button type="button" class="pill">Other</button>
+            </div>
+          </fieldset>
+          <div class="two-col">
+            <div class="field"><label for="soldBy">When do you want it sold by?</label><input id="soldBy" type="month"><p class="hint">A target month is fine.</p></div>
+            <div class="field"><label for="lowestPrice">Lowest price you would accept (optional)</label>
+              <select id="lowestPrice"><option value="">Choose one</option>
+                <option>Under $150,000</option><option>$150,000 to $250,000</option><option>$250,000 to $350,000</option>
+                <option>$350,000 to $450,000</option><option>$450,000 to $600,000</option><option>$600,000 to $800,000</option>
+                <option>$800,000 or more</option><option>I would rather talk about it</option>
+              </select>
+              <p class="hint">Only for my eyes. I never share this with buyers.</p>
+            </div>
+          </div>
+          <fieldset class="field"><legend>Do you owe money on the home?</legend>
+            <div class="pills" data-field="owe" data-single>
+              <button type="button" class="pill">Yes, I have a loan</button>
+              <button type="button" class="pill">No, it is paid off</button>
+              <button type="button" class="pill">Not sure</button>
+            </div>
+          </fieldset>
+          <div class="cond" id="condOwe" hidden>
+            <div class="field"><label for="oweRange">About how much do you owe?</label>
+              <select id="oweRange"><option value="">Choose one</option>
+                <option>Under $100,000</option><option>$100,000 to $200,000</option><option>$200,000 to $300,000</option>
+                <option>$300,000 to $450,000</option><option>$450,000 to $600,000</option><option>$600,000 or more</option>
+                <option>I would rather talk about it</option>
+              </select>
+              <p class="hint">A range is all I need here. Exact payoff comes later through secure documents, never on this form.</p>
+            </div>
+            <fieldset class="field"><legend>Are you behind on payments?</legend>
+              <div class="pills" data-field="behind" data-single>
+                <button type="button" class="pill">No, I am current</button>
+                <button type="button" class="pill">Yes</button>
+                <button type="button" class="pill">I would rather talk about it</button>
+              </div>
+              <p class="hint">No judgment. If time is tight, I need to know so I can move fast for you.</p>
+            </fieldset>
+          </div>
+          <fieldset class="field"><legend>Any liens on the home?</legend>
+            <div class="pills" data-field="liens" data-single>
+              <button type="button" class="pill">No liens</button>
+              <button type="button" class="pill">Yes</button>
+              <button type="button" class="pill">Not sure</button>
+            </div>
+            <p class="hint">Tax liens, HOA liens, or court judgments. Not sure is a fine answer.</p>
+          </fieldset>
+          <fieldset class="field"><legend>Does any of this apply?</legend>
+            <div class="pills" data-field="legalSituation" data-multi>
+              <button type="button" class="pill">Divorce</button>
+              <button type="button" class="pill">Estate</button>
+              <button type="button" class="pill">Probate</button>
+              <button type="button" class="pill">Inherited home</button>
+              <button type="button" class="pill">None of these</button>
+            </div>
+          </fieldset>
+          <fieldset class="field"><legend>Is the home already listed with an agent?</legend>
+            <div class="pills" data-field="alreadyListed" data-single>
+              <button type="button" class="pill">No</button>
+              <button type="button" class="pill">Yes, it is listed</button>
+              <button type="button" class="pill">Listing expired</button>
+            </div>
+          </fieldset>
+          <div class="notice" id="listedNotice" hidden><p>If your home is listed with another agent right now, I cannot pitch you while that listing is active. I can still answer general questions, and I will check in when your listing ends if you want me to.</p></div>
+          <fieldset class="field"><legend>Have you tried selling it yourself?</legend>
+            <div class="pills" data-field="triedFsbo" data-single>
+              <button type="button" class="pill">No</button>
+              <button type="button" class="pill">Yes, still trying</button>
+              <button type="button" class="pill">Yes, it did not sell</button>
+            </div>
+          </fieldset>
+          <fieldset class="field"><legend>Open to owner financing?</legend>
+            <div class="pills" data-field="ownerFinancing" data-single>
+              <button type="button" class="pill">Yes</button>
+              <button type="button" class="pill">No</button>
+              <button type="button" class="pill">Maybe. Tell me more.</button>
+            </div>
+            <p class="hint">Owner financing can bring more buyers and sometimes a higher price. I am certified in it and I will walk you through the risks and rewards.</p>
+          </fieldset>
+          <fieldset class="field"><legend>Open to repairs before listing?</legend>
+            <div class="pills" data-field="openRepairs" data-single>
+              <button type="button" class="pill">Yes, if it pays off</button>
+              <button type="button" class="pill">Small repairs only</button>
+              <button type="button" class="pill">No. Sell it as is.</button>
+            </div>
+          </fieldset>
+          <fieldset class="field"><legend>Do you need to buy your next home?</legend>
+            <div class="pills" data-field="buyNext" data-single>
+              <button type="button" class="pill">Yes</button>
+              <button type="button" class="pill">No</button>
+              <button type="button" class="pill">Not sure yet</button>
+            </div>
+            <p class="hint">If yes, I can add a home search to this same account so selling and buying stay in one place.</p>
+          </fieldset>
+          <div class="cond" id="condBuyNext" hidden>
+            <div class="two-col">
+              <div class="field"><label for="buyWhere">Where do you want to buy?</label><input id="buyWhere" type="text" placeholder="City or side of town"></div>
+              <div class="field"><label for="buyBudget">Budget for the next home</label>
+                <select id="buyBudget"><option value="">Choose one</option>
+                  <option>Under $200,000</option><option>$200,000 to $300,000</option><option>$300,000 to $400,000</option>
+                  <option>$400,000 to $500,000</option><option>$500,000 to $650,000</option><option>$650,000 or more</option>
+                  <option>Not sure yet</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 6 -->
+        <section class="step-panel" data-step="6" hidden>
+          <h2>Showing and next step</h2>
+          <p class="step-intro">Last questions. I will use these to set up my walk through of your home and, later, buyer showings.</p>
+          <fieldset class="field"><legend>Best days for me to walk the home</legend>
+            <div class="pills" data-field="walkDays" data-multi>
+              <button type="button" class="pill">Monday</button><button type="button" class="pill">Tuesday</button>
+              <button type="button" class="pill">Wednesday</button><button type="button" class="pill">Thursday</button>
+              <button type="button" class="pill">Friday</button><button type="button" class="pill">Saturday</button>
+              <button type="button" class="pill">Sunday</button>
+            </div>
+          </fieldset>
+          <fieldset class="field"><legend>Best times</legend>
+            <div class="pills" data-field="walkTimes" data-multi>
+              <button type="button" class="pill">Morning</button>
+              <button type="button" class="pill">Midday</button>
+              <button type="button" class="pill">Afternoon</button>
+              <button type="button" class="pill">Evening</button>
+            </div>
+          </fieldset>
+          <fieldset class="field"><legend>Pets in the home?</legend>
+            <div class="pills" data-field="pets" data-single>
+              <button type="button" class="pill">No pets</button>
+              <button type="button" class="pill">Yes, pets</button>
+            </div>
+          </fieldset>
+          <div class="cond" id="condPets" hidden>
+            <div class="field"><label for="petDetails">Tell me about your pets</label><input id="petDetails" type="text" placeholder="Kind, size, and how many"><p class="hint">I plan showings around your pets so they stay safe and calm.</p></div>
+          </div>
+          <fieldset class="field"><legend>What do you want first?</legend>
+            <div class="pills" data-field="nextStep" data-single>
+              <button type="button" class="pill">Price opinion first</button>
+              <button type="button" class="pill">Ready to list now</button>
+              <button type="button" class="pill">Not sure. Help me decide.</button>
+            </div>
+          </fieldset>
+          <div class="field"><label for="notes">Anything else I should know?</label><textarea id="notes" rows="4" placeholder="Anything about the home, your timeline, or your situation"></textarea></div>
+          <fieldset class="field"><legend>How may I contact you?</legend>
+            <label class="consent"><input type="checkbox" id="consentCall"><span>Yes, call me about selling my home and my account.</span></label>
+            <label class="consent"><input type="checkbox" id="consentText"><span>Yes, text me about selling my home. I agree Shante Kelley Realty may send me texts about my home sale, account updates, and follow ups at the number I gave. Message frequency varies. Message and data rates may apply. Reply STOP to opt out and HELP for help. Consent is not required to sell a home.</span></label>
+            <label class="consent"><input type="checkbox" id="consentEmail"><span>Yes, email me about selling my home, my price opinion, and my account. I can reply STOP to any email to stop emails.</span></label>
+            <p class="hint">Nothing is checked for you. Pick only what you are comfortable with.</p>
+          </fieldset>
+        </section>
+
+        <!-- STEP 7 -->
+        <section class="step-panel" data-step="7" hidden>
+          <h2>Review and send</h2>
+          <p class="step-intro">Here is everything you told me. Tap Edit on any part to fix it. When you send this, I will create your seller account and email your welcome message with a portal login button.</p>
+          <div id="reviewBox"></div>
+          <div class="notice"><p>When you send this, your answers come straight to me and your seller account gets created right away. I will email your welcome message with a portal login button.</p></div>
+        </section>
+
+        <!-- SUCCESS -->
+        <section class="step-panel" data-step="8" hidden>
+          <h2 id="successTitle">Thank you. Your seller account is ready.</h2>
+          <p class="step-intro" id="successIntro">I will email your welcome message with a portal login button. Sign in any time to see your price opinion, documents, showing feedback, and offers.</p>
+          <div class="account-card">
+            <h3>Your home</h3>
+            <p style="margin:0" id="accountHome"></p>
+            <div class="chip-row" id="accountChips"></div>
+            <p class="hint" id="accountTimeline"></p>
+          </div>
+          <div class="account-card">
+            <h3>Price opinion</h3>
+            <ul class="status-list">
+              <li><span class="dot done"></span><span><span class="what">Your answers received</span><br><span class="when">I have what I need to start.</span></span></li>
+              <li><span class="dot now"></span><span><span class="what">I am pricing your home</span><br><span class="when">I compare recent sales near you and adjust for condition and updates. Your price opinion will be ready within 24 hours.</span></span></li>
+              <li><span class="dot"></span><span><span class="what">Price opinion posted here within 24 hours</span><br><span class="when">You will get an email and a chat message in your account when it is ready. The numbers stay in your account, not in the email.</span></span></li>
+            </ul>
+          </div>
+          <div class="account-card">
+            <h3>Documents I will need</h3>
+            <ul class="status-list" id="docList"></ul>
+            <p class="hint">Documents upload inside your private account. Never email sensitive documents.</p>
+          </div>
+          <div class="account-card">
+            <h3>Listing prep checklist</h3>
+            <ul class="status-list">
+              <li><span class="dot now"></span><span><span class="what">Walk through with me</span><br><span class="when">I confirm condition, updates, and repairs worth doing.</span></span></li>
+              <li><span class="dot"></span><span><span class="what">Price agreed together</span><br><span class="when">Based on your price opinion and your timeline.</span></span></li>
+              <li><span class="dot"></span><span><span class="what">Photos and listing write up</span><br><span class="when">I handle scheduling and copy. You approve before anything goes live.</span></span></li>
+              <li><span class="dot"></span><span><span class="what">Listing goes live</span><br><span class="when">Showings start and feedback lands in this account.</span></span></li>
+            </ul>
+          </div>
+          <div class="account-card">
+            <h3>Showing feedback</h3>
+            <div class="empty-state">No showings yet. After each showing, I will post what buyers and their agents said, good and bad, so you always know where you stand.</div>
+          </div>
+          <div class="account-card">
+            <h3>Offers</h3>
+            <div class="empty-state">No offers yet. When an offer comes in, I will post the price, terms, and my honest read on it here before you decide anything.</div>
+          </div>
+          <div class="account-card" id="buyNextCard">
+            <h3>Buying your next home too?</h3>
+            <p style="margin:0 0 12px" id="buyNextText">I can add a home search to this same account, so homes I find for you sit right next to your sale.</p>
+            <button type="button" class="button button-gold" id="addSearchBtn" style="width:100%">Add a home search to my account</button>
+            <p class="hint" id="addSearchDone" hidden>Thank you. Message me inside your account and I will open your home search with the area and budget you gave me.</p>
+          </div>
+          <div class="nav-row">
+            <button type="button" class="button button-gold" id="startOverBtn">Start over</button>
+            <button type="button" class="button" id="portalBtn">Portal login</button>
+          </div>
+          <p class="save-note">Your welcome email carries your portal login button and your sign in code.</p>
+        </section>
+
+        <p class="error" id="formError" role="alert" hidden></p>
+        <div class="nav-row" id="navRow">
+          <button type="button" class="button button-gold" id="backBtn">Back</button>
+          <button type="button" class="button" id="nextBtn">Next</button>
+        </div>
+        <p class="save-note" id="saveNote">Your answers stay on this page while you move between steps.</p>
+        </form>
+      </div>
+
+      <aside class="brief" aria-label="Your selling brief">
+        <h3>Your selling brief</h3>
+        <p class="hint">This is what I receive, updated as you answer.</p>
+        <dl id="briefList"></dl>
+      </aside>
+    </div>
+
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="footer-name" href="#" onclick="return false">Shante Kelley, MBA, PMP, Realtor, Sales Agent, Texas Signature Realty</a>
+      <p style="margin:6px 0 0">Certified in owner financing</p>
+      <p style="margin:2px 0 0">Houston, Texas</p>
+    </div>
+    <div class="footer-contact">
+      <a href="tel:+18322720861">Call or text 832 272 0861</a>
+      <a href="mailto:info@shantekelleyrealty.com">Email info@shantekelleyrealty.com</a>
+    </div>
+  </div>
+  <div class="wrap fine-print">
+    <p style="margin:0">Sell My Home form. Your answers go to me and your private seller account. Broker price opinion only, not an appraisal.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var STEP_NAMES=["Quick start","About you","About the home","Condition","Selling situation","Showing and next step","Review and send"];
+var state={};       /* pill answers: string for single, array for multi */
+var step=1, maxStep=1;
+function $(id){return document.getElementById(id);}
+function val(id){var el=$(id);return el?el.value.trim():"";}
+function pillVal(f){var v=state[f];if(!v)return "";return Array.isArray(v)?v.join(", "):v;}
+
+/* Pill groups */
+document.querySelectorAll(".pills[data-field]").forEach(function(group){
+  var field=group.getAttribute("data-field");
+  var multi=group.hasAttribute("data-multi");
+  if(multi)state[field]=[];
+  group.querySelectorAll(".pill").forEach(function(btn){
+    btn.setAttribute("aria-pressed","false");
+    btn.addEventListener("click",function(){
+      var text=btn.textContent.trim();
+      if(multi){
+        var i=state[field].indexOf(text);
+        if(i>=0){state[field].splice(i,1);btn.classList.remove("active");btn.setAttribute("aria-pressed","false");}
+        else{state[field].push(text);btn.classList.add("active");btn.setAttribute("aria-pressed","true");}
+      }else{
+        var was=btn.classList.contains("active");
+        group.querySelectorAll(".pill").forEach(function(b){b.classList.remove("active");b.setAttribute("aria-pressed","false");});
+        if(was){state[field]="";}
+        else{state[field]=text;btn.classList.add("active");btn.setAttribute("aria-pressed","true");}
+      }
+      onChange();
+    });
+  });
+});
+
+/* Conditionals */
+function show(id,on){var el=$(id);if(el)el.hidden=!on;}
+function conditionals(){
+  show("condTitleNames",state.titleOthers==="Yes, someone else too");
+  show("condHoa",state.hoa==="Yes");
+  show("condTenants",state.tenants==="Yes, tenants");
+  show("condOwe",state.owe==="Yes, I have a loan");
+  show("listedNotice",state.alreadyListed==="Yes, it is listed");
+  show("condBuyNext",state.buyNext==="Yes");
+  show("condPets",state.pets==="Yes, pets");
+}
+
+/* Brief aside */
+function briefRows(){
+  var name=[val("firstName"),val("lastName")].filter(Boolean).join(" ");
+  var addr=[val("address"),val("city"),val("zip")].filter(Boolean).join(", ");
+  var homeBits=[pillVal("homeType"),pillVal("beds")?pillVal("beds")+" bed":"",pillVal("baths")?pillVal("baths")+" bath":""].filter(Boolean).join(", ");
+  return [
+    ["Name",name],["Email",val("email")],["Phone",val("phone")||"Not added. Optional."],
+    ["Property",addr],["Timeline",pillVal("timeline")],["Price hope",val("priceHope")],
+    ["Owner",pillVal("owner")],["Home",homeBits],["Condition notes",[pillVal("repairs")?"Repairs: "+pillVal("repairs"):"",pillVal("updates")?"Updates: "+pillVal("updates"):""].filter(Boolean).join(". ")],
+    ["Reason for selling",pillVal("reason")],["Already listed",pillVal("alreadyListed")],
+    ["Open to owner financing",pillVal("ownerFinancing")],["Buy next home",pillVal("buyNext")],
+    ["Next step",pillVal("nextStep")]
+  ];
+}
+function renderBrief(){
+  var dl=$("briefList");dl.innerHTML="";
+  briefRows().forEach(function(r){
+    var dt=document.createElement("dt");dt.textContent=r[0];
+    var dd=document.createElement("dd");
+    if(r[1]){dd.textContent=r[1];}else{dd.textContent="Not added yet";dd.className="empty";}
+    dl.appendChild(dt);dl.appendChild(dd);
+  });
+}
+
+/* Photos placeholder */
+$("photos").addEventListener("change",function(){
+  var names=Array.prototype.map.call(this.files,function(f){return f.name;});
+  var box=$("photoNames");
+  if(names.length){box.hidden=false;box.textContent=names.length+(names.length===1?" photo":" photos")+" chosen: "+names.join(", ");}
+  else{box.hidden=true;box.textContent="";}
+  onChange();
+});
+state.photoCount=function(){return $("photos").files.length;};
+
+function onChange(){conditionals();renderBrief();clearStep1Errors();}
+document.querySelectorAll("input,select,textarea").forEach(function(el){
+  el.addEventListener("input",onChange);el.addEventListener("change",onChange);
+});
+
+/* Validation: name, email, address required. Phone never blocks. */
+function setErr(inputId,errId,bad){
+  var input=$(inputId),err=$(errId);
+  if(input)input.classList.toggle("invalid",bad);
+  if(err)err.hidden=!bad;
+  return !bad;
+}
+function clearStep1Errors(){
+  ["errFirstName","errLastName","errEmail","errAddress","errCity","errZip"].forEach(function(id){var e=$(id);if(e)e.hidden=true;});
+  ["firstName","lastName","email","address","city","zip"].forEach(function(id){var e=$(id);if(e)e.classList.remove("invalid");});
+}
+function validateStep1(showErrors){
+  var emailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val("email"));
+  var checks=[
+    ["firstName","errFirstName",!val("firstName")],
+    ["lastName","errLastName",!val("lastName")],
+    ["email","errEmail",!emailOk],
+    ["address","errAddress",!val("address")],
+    ["city","errCity",!val("city")],
+    ["zip","errZip",!val("zip")]
+  ];
+  var ok=true,firstBad=null;
+  checks.forEach(function(c){
+    if(c[2]){ok=false;if(!firstBad)firstBad=c[0];}
+    if(showErrors)setErr(c[0],c[1],c[2]);
+  });
+  if(!ok&&showErrors){
+    var fe=$("formError");
+    fe.hidden=false;
+    fe.textContent="Please add your name, a valid email, and the property address. Phone stays optional.";
+    if(firstBad)$(firstBad).focus();
+  }
+  return ok;
+}
+
+/* Review */
+function monthText(v){
+  if(!v)return "";
+  var p=v.split("-");if(p.length!==2)return v;
+  var months=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  return months[parseInt(p[1],10)-1]+" "+p[0];
+}
+function consentText(){
+  var list=[];
+  if($("consentCall").checked)list.push("Call");
+  if($("consentText").checked)list.push("Text");
+  if($("consentEmail").checked)list.push("Email");
+  return list.length?list.join(", "):"None picked yet";
+}
+function reviewGroups(){
+  var addr=[val("address"),val("city"),val("zip")].filter(Boolean).join(", ");
+  return [
+    {title:"Quick start",step:1,rows:[
+      ["Name",[val("firstName"),val("lastName")].filter(Boolean).join(" ")],
+      ["Email",val("email")],["Phone",val("phone")||"Not added. Optional."],
+      ["Property address",addr],["Timeline",pillVal("timeline")],["Price hope",val("priceHope")]]},
+    {title:"About you",step:2,rows:[
+      ["Owner",pillVal("owner")],["Anyone else on title",pillVal("titleOthers")],
+      ["Also on title",val("titleNames")],["Lives in the home",pillVal("liveIn")],
+      ["Best contact",[pillVal("contactMethod"),pillVal("contactTime")].filter(Boolean).join(", ")]]},
+    {title:"About the home",step:3,rows:[
+      ["Type",pillVal("homeType")],["Bedrooms",pillVal("beds")],["Bathrooms",pillVal("baths")],
+      ["Square feet",val("sqft")],["Lot size",val("lotSize")],["Year built",val("yearBuilt")],
+      ["Garage",pillVal("garage")],["Pool",pillVal("pool")],
+      ["HOA",state.hoa==="Yes"?["Yes",val("hoaAmount"),val("hoaHowOften")].filter(Boolean).join(", "):pillVal("hoa")],
+      ["Ever flooded",pillVal("flooded")],["Flood zone",val("floodZone")],
+      ["Tenants",state.tenants==="Yes, tenants"?["Yes","Lease ends "+monthText(val("leaseEnd")),val("rentAmount")?"Rent "+val("rentAmount"):""].filter(function(x){return x&&x!=="Lease ends ";}).join(", "):pillVal("tenants")]]},
+    {title:"Condition",step:4,rows:[
+      ["Roof age",val("roofAge")],["AC age",val("acAge")],["Updates done",pillVal("updates")],
+      ["Update details",val("updatesDetail")],["Repairs needed",pillVal("repairs")],
+      ["Repair details",val("repairsDetail")],["Foundation",pillVal("foundation")],
+      ["Water damage",pillVal("waterDamage")],["Fire damage",pillVal("fireDamage")],
+      ["Permits",pillVal("permits")],["Survey",pillVal("survey")],
+      ["Photos",state.photoCount()?state.photoCount()+" chosen":"None chosen yet"]]},
+    {title:"Selling situation",step:5,rows:[
+      ["Reason",pillVal("reason")],["Want it sold by",monthText(val("soldBy"))],
+      ["Lowest price",val("lowestPrice")],["Owe money",pillVal("owe")],
+      ["About how much owed",val("oweRange")],["Behind on payments",pillVal("behind")],
+      ["Liens",pillVal("liens")],["Divorce, estate, probate, inherited",pillVal("legalSituation")],
+      ["Already listed",pillVal("alreadyListed")],["Tried selling it yourself",pillVal("triedFsbo")],
+      ["Open to owner financing",pillVal("ownerFinancing")],["Open to repairs",pillVal("openRepairs")],
+      ["Buy next home",pillVal("buyNext")],
+      ["Next home",[val("buyWhere"),val("buyBudget")].filter(Boolean).join(", ")]]},
+    {title:"Showing and next step",step:6,rows:[
+      ["Best days",pillVal("walkDays")],["Best times",pillVal("walkTimes")],
+      ["Pets",state.pets==="Yes, pets"?["Yes",val("petDetails")].filter(Boolean).join(", "):pillVal("pets")],
+      ["What first",pillVal("nextStep")],["Notes",val("notes")],
+      ["Contact consent",consentText()]]}
+  ];
+}
+function renderReview(){
+  var box=$("reviewBox");box.innerHTML="";
+  reviewGroups().forEach(function(g){
+    var wrap=document.createElement("div");wrap.className="review-group";
+    var head=document.createElement("div");head.className="review-head";
+    var h=document.createElement("h3");h.textContent=g.title;
+    var edit=document.createElement("button");edit.type="button";edit.className="edit-btn";edit.textContent="Edit";
+    edit.addEventListener("click",function(){goTo(g.step);});
+    head.appendChild(h);head.appendChild(edit);wrap.appendChild(head);
+    var dl=document.createElement("dl");
+    g.rows.forEach(function(r){
+      var dt=document.createElement("dt");dt.textContent=r[0];
+      var dd=document.createElement("dd");dd.textContent=r[1]?r[1]:"Not added";
+      if(!r[1])dd.style.color="var(--muted)";
+      dl.appendChild(dt);dl.appendChild(dd);
+    });
+    wrap.appendChild(dl);box.appendChild(wrap);
+  });
+}
+
+/* Success account */
+function renderSuccess(){
+  var first=val("firstName");
+  $("successTitle").textContent="Thank you"+(first?", "+first:"")+". Your seller account is ready.";
+  var addr=[val("address"),val("city"),val("zip")].filter(Boolean).join(", ");
+  $("accountHome").textContent=addr||"Your home";
+  var chips=$("accountChips");chips.innerHTML="";
+  [pillVal("homeType"),pillVal("beds")?pillVal("beds")+" bed":"",pillVal("baths")?pillVal("baths")+" bath":"",
+   val("sqft")?val("sqft")+" square feet":"",val("priceHope")?"Price hope "+val("priceHope"):""]
+   .filter(Boolean).forEach(function(t){
+     var c=document.createElement("span");c.className="chip";c.textContent=t;chips.appendChild(c);
+   });
+  $("accountTimeline").textContent=pillVal("timeline")?"Your timeline: "+pillVal("timeline")+". I will plan backward from there.":"";
+  var docs=[
+    ["Survey",state.survey==="Yes, I have one"?"You have one. Upload it here when you sign in.":"I will order one if the title company needs it."],
+    ["HOA documents",state.hoa==="Yes"?"I will request the resale packet from your HOA.":"Only if your home has an HOA."],
+    ["Payoff information","Later, through secure documents. Never on a public form."],
+    ["Photo ID","Needed at closing. I will remind you before then."]
+  ];
+  if(state.tenants==="Yes, tenants")docs.push(["Current lease","Upload the signed lease so buyers know the terms."]);
+  var list=$("docList");list.innerHTML="";
+  docs.forEach(function(d){
+    var li=document.createElement("li");
+    li.innerHTML='<span class="dot"></span><span><span class="what"></span><br><span class="when"></span></span>';
+    li.querySelector(".what").textContent=d[0];
+    li.querySelector(".when").textContent=d[1];
+    list.appendChild(li);
+  });
+  if(state.buyNext==="Yes"){
+    $("buyNextText").textContent="You told me you need to buy your next home"+(val("buyWhere")?" in "+val("buyWhere"):"")+(val("buyBudget")?" with a budget of "+val("buyBudget"):"")+". I can add that search to this same account.";
+  }
+}
+
+/* Navigation */
+function renderDots(){
+  var dots=$("stepDots");dots.innerHTML="";
+  STEP_NAMES.forEach(function(name,i){
+    var n=i+1;
+    var b=document.createElement("button");
+    b.type="button";b.className="step-dot"+(n===step?" current":(n<step?" done":""));
+    b.textContent=n+". "+name;
+    b.disabled=n>maxStep;
+    if(n>maxStep)b.style.opacity=".45";
+    b.addEventListener("click",function(){if(n<=maxStep)goTo(n);});
+    dots.appendChild(b);
+  });
+}
+function goTo(n){
+  step=n;if(n>maxStep&&n<=7)maxStep=n;
+  document.querySelectorAll(".step-panel").forEach(function(p){
+    p.hidden=parseInt(p.getAttribute("data-step"),10)!==n;
+  });
+  var pct=n>=8?100:Math.round(n/7*100);
+  $("progressFill").style.width=pct+"%";
+  $("progressPct").textContent=pct+"%";
+  $("progressBar").setAttribute("aria-valuenow",pct);
+  $("progressLabel").textContent=n>=8?"Your seller account":"Step "+n+" of 7. "+STEP_NAMES[n-1];
+  $("navRow").hidden=n>=8;
+  $("saveNote").hidden=n>=8;
+  $("backBtn").disabled=n===1;
+  $("backBtn").style.visibility=n===1?"hidden":"visible";
+  $("nextBtn").textContent=n===7?"Send to Shante and create my account":"Next";
+  $("formError").hidden=true;
+  if(n===7)renderReview();
+  if(n===8)renderSuccess();
+  renderDots();renderBrief();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function collectAnswers(){
+  var ids=["firstName","lastName","email","phone","address","city","zip","priceHope","titleNames","contactTime","sqft","lotSize","yearBuilt","hoaAmount","hoaHowOften","leaseEnd","rentAmount","roofAge","acAge","updatesDetail","repairsDetail","lowestPrice","oweRange","buyWhere","buyBudget","petDetails","notes"];
+  var out={};
+  ids.forEach(function(id){var el=$(id);if(el)out[id]=el.value.trim();});
+  ["timeline","owner","titleOthers","liveIn","contactMethod","homeType","beds","baths","garage","pool","hoa","flooded","floodZone","tenants","updates","repairs","foundation","waterDamage","fireDamage","permits","survey","reason","soldBy","owe","behind","liens","legalSituation","alreadyListed","triedFsbo","ownerFinancing","openRepairs","buyNext","walkDays","walkTimes","pets","nextStep"].forEach(function(k){
+    var v=state[k]; out[k]=Array.isArray(v)?v.join(", "):(v||"");
+  });
+  out.name=[out.firstName,out.lastName].filter(Boolean).join(" ");
+  out.propertyAddress=out.address;
+  out.source=(new URLSearchParams(location.search).get("source")||"direct").toLowerCase();
+  out.consent={call:$("consentCall").checked,text:$("consentText").checked,email:$("consentEmail").checked};
+  out.photoCount=state.photoCount();
+  return out;
+}
+var sellSubmitting=false;
+function submitSell(){
+  if(sellSubmitting)return;
+  sellSubmitting=true;
+  var btn=$("nextBtn");btn.disabled=true;btn.textContent="Sending to Shante";
+  var err=$("formError");err.hidden=true;
+  fetch("https://portal.shantekelleyrealty.com/api/sell-intake",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(collectAnswers())})
+  .then(function(r){return r.json().then(function(d){return {ok:r.ok,data:d};});})
+  .then(function(res){
+    if(res.ok&&res.data&&res.data.ok){goTo(8);return;}
+    throw new Error((res.data&&res.data.error)||"send failed");
+  })
+  .catch(function(){
+    sellSubmitting=false;btn.disabled=false;btn.textContent="Send to Shante and create my account";
+    err.textContent="Your form did not send. Check your connection and tap send again. If it still fails, call or text me at 832 272 0861 and I will take your answers by phone.";
+    err.hidden=false;err.scrollIntoView({behavior:"smooth",block:"center"});
+  });
+}
+$("nextBtn").addEventListener("click",function(){
+  if(step===1&&!validateStep1(true))return;
+  if(step===7){
+    if(!validateStep1(false)){goTo(1);validateStep1(true);return;}
+    submitSell();return;
+  }
+  goTo(step+1);
+});
+$("backBtn").addEventListener("click",function(){if(step>1)goTo(step-1);});
+$("addSearchBtn").addEventListener("click",function(){
+  $("addSearchDone").hidden=false;
+  this.textContent="Home search added";
+  this.disabled=true;
+});
+$("portalBtn").addEventListener("click",function(){
+  location.href="https://portal.shantekelleyrealty.com/client.html";
+});
+$("startOverBtn").addEventListener("click",function(){
+  document.querySelectorAll(".pill.active").forEach(function(b){b.classList.remove("active");b.setAttribute("aria-pressed","false");});
+  Object.keys(state).forEach(function(k){if(typeof state[k]!=="function")state[k]=Array.isArray(state[k])?[]:"";});
+  document.querySelectorAll("#sellForm input,#sellForm select,#sellForm textarea").forEach(function(el){
+    if(el.type==="checkbox")el.checked=false;else el.value="";
+  });
+  $("photoNames").hidden=true;
+  $("addSearchDone").hidden=true;
+  var add=$("addSearchBtn");add.disabled=false;add.textContent="Add a home search to my account";
+  $("portalBtn").textContent="Portal login";
+  sellSubmitting=false;maxStep=1;onChange();goTo(1);
+});
+$("sellForm").addEventListener("submit",function(e){e.preventDefault();});
+
+conditionals();renderBrief();renderDots();goTo(1);
+window.scrollTo(0,0);
+})();
+</script>
+</body>
+</html>
