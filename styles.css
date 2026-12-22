@@ -48,11 +48,20 @@ a.site-name { text-decoration: none; display: block; }
 .hero h1 { color: var(--gold); font-size: 2.8rem; }
 .hero-inner { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: center; }
 .kicker { letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.8rem; color: var(--gold); }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.hero-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 24px; max-width: 100%; }
+.hero-actions .button { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 54px; padding: 12px 10px; white-space: normal; overflow-wrap: break-word; }
+.hero-actions .button-sell { background: #14532d; color: #fff; border-color: #14532d; }
+.hero-actions .button-sell:hover { background: #1b6b3a; color: #fff; }
+.hero-actions .button-book { background: transparent; color: var(--gold); border-color: var(--gold); }
+.hero-actions .button-book:hover { background: var(--gold-deep); color: #fff; }
+@media (max-width: 640px) {
+  .hero-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-actions .button-book { grid-column: 1 / -1; }
+}
 .hero-contact { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; font-weight: 500; }
 .hero-contact a { color: #fff; }
 .hero-photo img { border-radius: 12px; border: 1px solid var(--silver); box-shadow: 0 0 0 1px var(--gold), 0 12px 30px rgba(0,0,0,0.12); }
-.button { display: inline-block; background: var(--gold); color: var(--black); border: 1px solid var(--gold); border-radius: 8px; padding: 12px 20px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.button { display: inline-block; max-width: 100%; text-align: center; white-space: normal; overflow-wrap: break-word; background: var(--gold); color: var(--black); border: 1px solid var(--gold); border-radius: 8px; padding: 12px 20px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
 .button:hover { background: var(--gold-deep); color: #fff; }
 .button:disabled { opacity: 0.55; cursor: not-allowed; }
 .button-light { background: var(--black); color: #fff; border-color: var(--black); }
