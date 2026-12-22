@@ -73,7 +73,7 @@ fieldset.field{border:0;padding:0;margin-left:0;margin-right:0;min-width:0}
 input[type="text"],input[type="email"],input[type="tel"],input[type="number"],input[type="month"],select,textarea{width:100%;font:inherit;font-size:1.12rem;padding:11px 12px;border:1px solid #999;border-radius:8px;background:var(--surface);color:var(--ink)}
 textarea{resize:vertical}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold-deep)}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.two-col>*{min-width:0}input,select,textarea{max-width:100%;box-sizing:border-box}input[type="month"]{-webkit-appearance:none;appearance:none;min-width:0}
 @media (max-width:560px){.two-col{grid-template-columns:1fr}}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 .pill{font:inherit;font-size:1.08rem;font-weight:600;padding:9px 16px;border:1px solid #999;border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer;min-height:2.75rem}
