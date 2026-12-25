@@ -1,12 +1,61 @@
 /* Kelley Properties Platform analytics consent.
    Set window.SK_GA_MEASUREMENT_ID = 'G-XXXXXXXXXX' before loading this file.
-   Google Analytics loads only after the visitor taps Accept. */
+   Google Analytics loads only after the visitor taps Accept.
+   The choice is remembered for 12 months in a cookie on
+   .shantekelleyrealty.com (so it covers every page and the portal
+   subdomain) plus a localStorage mirror, so visitors are not asked
+   again on every visit or page. */
 (function () {
   var ID = window.SK_GA_MEASUREMENT_ID;
   if (!ID || !/^G-[A-Z0-9]+$/.test(ID)) return;
   var KEY = 'sk_analytics_consent';
-  var choice = null;
-  try { choice = localStorage.getItem(KEY); } catch (e) {}
+  var MAX_AGE = 365 * 24 * 60 * 60; /* 12 months, in seconds */
+
+  function readCookie() {
+    var parts = document.cookie ? document.cookie.split(';') : [];
+    for (var i = 0; i < parts.length; i++) {
+      var kv = parts[i].split('=');
+      if (kv[0].replace(/^\s+|\s+$/g, '') === KEY) {
+        return decodeURIComponent((kv[1] || '').replace(/^\s+|\s+$/g, ''));
+      }
+    }
+    return null;
+  }
+  function writeCookie(v) {
+    var host = location.hostname || '';
+    var domain = /(^|\.)shantekelleyrealty\.com$/.test(host)
+      ? '; Domain=.shantekelleyrealty.com' : '';
+    var secure = location.protocol === 'https:' ? '; Secure' : '';
+    document.cookie = KEY + '=' + encodeURIComponent(v) +
+      '; Path=/; Max-Age=' + MAX_AGE + '; SameSite=Lax' + domain + secure;
+  }
+  function readLocal() {
+    var raw = null;
+    try { raw = localStorage.getItem(KEY); } catch (e) {}
+    if (!raw) return null;
+    if (raw === 'accepted' || raw === 'declined') return raw; /* legacy */
+    try {
+      var o = JSON.parse(raw);
+      if (o && (o.v === 'accepted' || o.v === 'declined') &&
+          o.ts && (Date.now() - o.ts) < MAX_AGE * 1000) return o.v;
+    } catch (e) {}
+    return null;
+  }
+  function saveChoice(v) {
+    try { writeCookie(v); } catch (e) {}
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ v: v, ts: Date.now() }));
+    } catch (e) {}
+  }
+
+  var choice = readCookie();
+  if (choice !== 'accepted' && choice !== 'declined') choice = readLocal();
+  if (choice === 'accepted' || choice === 'declined') {
+    saveChoice(choice); /* migrate/refresh so both stores agree for 12 months */
+  } else if (navigator.globalPrivacyControl) {
+    choice = 'declined'; /* honor browser opt out signal, do not ask */
+    saveChoice(choice);
+  }
 
   function loadGA() {
     if (window.__skGA) return;
@@ -70,7 +119,7 @@
     '<button type="button" class="accept" data-act="accept">Accept analytics</button></div>';
 
   function save(v) {
-    try { localStorage.setItem(KEY, v); } catch (e) {}
+    saveChoice(v);
     bar.remove();
     if (v === 'accepted') loadGA();
   }
