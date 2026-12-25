@@ -149,6 +149,14 @@ input.invalid{border-color:var(--red);outline-color:var(--red)}
 .footer-contact a{color:#fff;font-weight:600;display:block;padding:3px 0}
 .footer-grid{display:flex;flex-wrap:wrap;gap:18px 48px;justify-content:space-between}
 .fine-print{color:#cfcfcf;font-size:1rem;margin-top:20px}
+.footer-travel{border-left:1px solid rgba(201,162,39,.55);padding-left:28px;max-width:380px;flex:1 1 300px}
+.footer-travel h2{color:var(--gold);font-size:1.35rem;margin:0 0 10px}
+.footer-travel p{line-height:1.55;margin:6px 0}
+.footer-travel-button{display:flex;align-items:center;justify-content:center;min-height:54px;width:100%;margin-top:16px;background:var(--gold);color:#071f18;border-radius:10px;font-weight:700;text-align:center;text-decoration:none;padding:12px 16px}
+.trec-links{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px}
+.trec-links a{color:var(--gold);font-weight:600}
+@media(max-width:760px){.footer-travel{border-left:0;border-top:1px solid rgba(201,162,39,.55);padding:22px 0 0;margin-top:8px;max-width:none;flex-basis:100%}}
+
 [hidden]{display:none !important}
 @media (prefers-reduced-motion:reduce){.progress-fill{transition:none}html{scroll-behavior:auto}}
 </style>
@@ -719,14 +727,27 @@ input.invalid{border-color:var(--red);outline-color:var(--red)}
     <div>
       <a class="footer-name" href="#" onclick="return false">Shante Kelley, MBA, PMP, Realtor, Sales Agent, Texas Signature Realty</a>
       <p style="margin:2px 0 0">Houston, Texas</p>
+      <p>Serving Houston and surrounding cities</p>
     </div>
     <div class="footer-contact">
       <a href="tel:+18322720861">Call or text 832 272 0861</a>
       <a href="mailto:info@shantekelleyrealty.com">Email info@shantekelleyrealty.com</a>
+      <a href="https://shantekelleyrealty.com">Web shantekelleyrealty.com</a>
+    </div>
+    <div class="footer-travel">
+      <h2>Moving to Texas? Travel with Shante.</h2>
+      <p>Cruises, hotels, and vacation packages through my Cruise Brothers travel website. Travel services are separate from Texas Signature Realty. I may receive compensation when you book travel through me.</p>
+      <a class="footer-travel-button" href="https://shantekelley.cruisebrothers.com">Visit my travel website</a>
     </div>
   </div>
   <div class="wrap fine-print">
     <p style="margin:0">Sell My Home form. Your answers go to us and your private seller account. Broker price opinion only, not an appraisal.</p>
+    <p class="trec-links">
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+      <a href="assets/iabs-shante-kelley.pdf">Texas Real Estate Commission Information About Brokerage Services</a>
+      <a href="https://www.trec.texas.gov/sites/default/files/pdf-forms/CN%201-5_0.pdf">Texas Real Estate Commission Consumer Protection Notice</a>
+    </p>
   </div>
 </footer>
 
