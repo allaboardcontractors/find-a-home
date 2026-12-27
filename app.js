@@ -12,7 +12,7 @@
   function on(el, ev, fn) { if (el) el.addEventListener(ev, fn); }
   function text(el, value) { if (el) el.textContent = value; }
 
-  function showDuplicateAccountPopup(matchedBy, accountHidden, onContinue) {
+  function showDuplicateAccountPopup(matchedBy, accountHidden, onContinue, onCancel) {
     var old = $("duplicateAccountPopup");
     if (old) old.remove();
     var overlay = document.createElement("div");
@@ -42,9 +42,17 @@
     cancel.type = "button";
     cancel.textContent = "Cancel";
     cancel.style.cssText = "background:#fff;color:#111;border:1px solid #bbb;font-weight:700;border-radius:999px;padding:12px 18px;cursor:pointer";
-    cont.addEventListener("click", function () { overlay.remove(); onContinue(); });
-    cancel.addEventListener("click", function () { overlay.remove(); });
-    overlay.addEventListener("click", function (e) { if (e.target === overlay) overlay.remove(); });
+    var settled = false;
+    function closePopup(callback) {
+      if (settled) return;
+      settled = true;
+      overlay.remove();
+      if (callback) callback();
+    }
+    cont.addEventListener("click", function () { closePopup(onContinue); });
+    cancel.addEventListener("click", function () { closePopup(onCancel); });
+    overlay.addEventListener("click", function (e) { if (e.target === overlay) closePopup(onCancel); });
+    overlay.addEventListener("keydown", function (e) { if (e.key === "Escape") closePopup(onCancel); });
     actions.appendChild(signIn);
     actions.appendChild(cont);
     actions.appendChild(cancel);
@@ -399,27 +407,35 @@
   });
   updateBrief();
   var finderForm = $("finderForm");
+  var finderSending = false;
   if (finderForm) finderForm.addEventListener("submit", function (e) {
     e.preventDefault();
     var sendBtn = $("sendBrief");
-    if (sendBtn && sendBtn.disabled) { return; }
+    if (finderSending) { return; }
     if (!validFinder()) { $("finderError").hidden = false; return; }
     $("finderError").hidden = true;
+    $("sendError").hidden = true;
+    finderSending = true;
+    if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = "Sending..."; }
     if (!finderForm.dataset.duplicateChecked) {
       checkDuplicateAccount($("fEmail").value.trim(), $("fPhone").value.trim()).then(function (dup) {
         if (dup && dup.duplicate) {
           showDuplicateAccountPopup(dup.matchedBy, dup.accountHidden, function () {
             finderForm.dataset.duplicateChecked = "1";
+            finderSending = false;
             finderForm.requestSubmit();
+          }, function () {
+            finderSending = false;
+            if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = "Send my search"; }
           });
         } else {
           finderForm.dataset.duplicateChecked = "1";
+          finderSending = false;
           finderForm.requestSubmit();
         }
       });
       return;
     }
-    if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = "Sending..."; }
     /* CUTOVER: create the CRM client record first. The intake endpoint
        merges on a matching email or phone, so a returning visitor never
        gets a second account, and it never returns the client code; the
@@ -488,7 +504,8 @@
       return fetch("https://formsubmit.co/ajax/shantekelley75@gmail.com", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(Object.fromEntries(fd)) });
     }
     function showSent(intake) {
-      if (sendBtn) { sendBtn.textContent = "Sent"; }
+      $("sendError").hidden = true;
+      if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = "Sent"; }
       var firstName = $("fFirstName").value.trim();
       var panelTitle = $("briefSentTitle");
       if (panelTitle && firstName) { panelTitle.textContent = "Thank you, " + firstName + ". Your search was sent."; }
@@ -503,10 +520,17 @@
         panelText.textContent = "Your details are saved, but your account is not set up yet. Still missing: " + missing2 + ". Please answer those and send the form again so your account can be set up.";
       }
       var panel = $("briefSent");
-      if (panel) { panel.hidden = false; panel.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      if (panel) {
+        panel.hidden = false;
+        try { panel.scrollIntoView({ behavior: "instant", block: "center" }); }
+        catch (err) { panel.scrollIntoView({ block: "center" }); }
+        try { panel.focus({ preventScroll: true }); } catch (err2) { panel.focus(); }
+      }
       Array.prototype.forEach.call(finderForm.elements, function (el) { el.disabled = true; });
     }
     function showFailed() {
+      finderSending = false;
+      delete finderForm.dataset.duplicateChecked;
       if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = "Send my search"; }
       $("sendError").hidden = false;
       $("sendError").scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -524,7 +548,30 @@
         } else if (res.ok && res.data.missingDetails && res.data.missingDetails.length) {
           fd.set("_autoresponse", "Thank you. Your details were sent to us, but your account is not set up yet. Still missing: " + res.data.missingDetails.join(", ") + ". Please answer those on the Find a Home form so your account can be set up.");
         }
-        return sendCopy(note).then(function (r) { if (!r.ok) throw new Error("send failed"); showSent(res.data); });
+        /* The CRM record is the submission. Start Shante's email copy,
+           but never make the client wait on it or resubmit because that
+           copy was slow or failed after the CRM accepted the search. */
+        var copyResult;
+        try {
+          copyResult = sendCopy(note).then(
+            function (r) { return { ok: !!(r && r.ok) }; },
+            function () { return { ok: false }; }
+          );
+        } catch (err) {
+          copyResult = Promise.resolve({ ok: false });
+        }
+        if (res.ok) {
+          try { showSent(res.data); }
+          catch (err2) { if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = "Sent"; } }
+          return;
+        }
+        return copyResult.then(function (copy) {
+          if (copy.ok) {
+            try { showSent(res.data); }
+            catch (err3) { if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = "Sent"; } }
+          }
+          else { showFailed(); }
+        });
       })
       .catch(function () { showFailed(); });
   });

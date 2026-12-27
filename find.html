@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=21">
+<link rel="stylesheet" href="styles.css?v=22">
 <link rel="apple-touch-icon" href="client-page-icon-180.png">
 <link rel="icon" type="image/png" href="client-page-icon-180.png">
 </head>
@@ -313,7 +313,7 @@
           <p class="brief-actions">
             <button class="button" id="sendBrief" type="submit">Send my search</button>
           </p>
-          <div id="briefSent" class="sent-panel" hidden>
+          <div id="briefSent" class="sent-panel" role="status" aria-live="polite" tabindex="-1" hidden>
             <h3 id="briefSentTitle">Thank you. Your search was sent.</h3>
             <p id="briefSentText">Check your email and verify it with the link or code we sent. Verification is needed before booking a tour. Your welcome email will have your client code so you can sign in and see your homes.</p>
             <p>If you do not hear from us within one business day, call or text 832 272 0861.</p>
@@ -387,7 +387,7 @@
   </div>
 </footer>
 
-<script src="app.js?v=27"></script>
+<script src="app.js?v=28"></script>
 <script>window.SK_GA_MEASUREMENT_ID='G-TR5Q6ZH4YX';</script>
 <script src="/analytics-consent.js?v=2" defer></script>
 <script>
