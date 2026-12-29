@@ -81,8 +81,8 @@
   ];
   var AREAS = AREA_GROUPS.reduce(function (all, group) { return all.concat(group.items); }, []);
   /* HOA rule Dec 16, 2026: No HOA is a buyer must have only, never a renter option. */
-  var MUSTS_RENT = ["Fenced yard", "Garage", "Single story", "Washer/dryer in home", "Updated kitchen", "Big backyard", "Near good schools", "Quiet street", "Owner financing OK", "Short commute to Houston"];
-  var MUSTS_BUY = ["Fenced yard", "Garage", "Single story", "Washer/dryer in home", "Updated kitchen", "Big backyard", "Near good schools", "Quiet street", "No HOA", "Owner financing OK", "Short commute to Houston"];
+  var MUSTS_RENT = ["Fenced yard", "Garage", "Single story", "Washer/dryer in home", "Washer/dryer hookups", "Updated kitchen", "Big backyard", "Near good schools", "Quiet street", "Owner financing OK", "Short commute to Houston"];
+  var MUSTS_BUY = ["Fenced yard", "Garage", "Single story", "Washer/dryer in home", "Washer/dryer hookups", "Updated kitchen", "Big backyard", "Near good schools", "Quiet street", "No HOA", "Owner financing OK", "Short commute to Houston"];
   var MUSTS = MUSTS_RENT;
 
   var goal = "Rent";
